@@ -7,8 +7,9 @@
 -- de adeudos (FR-011).
 -- Idempotente mediante WHERE NOT EXISTS con la clave natural de cada fila.
 -- La semilla del administrador vive en seed-administrador.sql; los tipos de
--- membresía de ejemplo en seed-datos-sprint2.sql; el entrenador de ejemplo en
--- seed-datos-sprint3.sql.
+-- membresía de ejemplo en seed-datos-sprint2.sql (esta semilla los usa, de
+-- modo que debe aplicarse después de la del Sprint 2); el entrenador de
+-- ejemplo en seed-datos-sprint3.sql.
 
 -- ---------------------------------------------------------------------------
 -- 1) Clientes de ejemplo: dos activos con fechas de registro distintas, un
@@ -30,6 +31,9 @@ FROM (
   UNION ALL
   SELECT 'Reporte', 'Cliente Cuatro', 'reporte-cliente4@gimnasio.test', '5577000004',
          DATE_SUB(CURDATE(), INTERVAL 5 DAY), 'activo'
+  UNION ALL
+  SELECT 'Ángela', 'Núñez Peña', 'reporte-cliente5@gimnasio.test', '5577000005',
+         DATE_SUB(CURDATE(), INTERVAL 15 DAY), 'activo'
 ) AS nuevos
 WHERE NOT EXISTS (
   SELECT 1 FROM clientes c WHERE c.correo = nuevos.correo
