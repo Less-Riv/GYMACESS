@@ -222,18 +222,25 @@ la auditoría de generación y exportación.
 
 ## 7. Registro de resultados
 
+*Validación ejecutada el 2026-11-12 contra el backend local con la base de desarrollo y la semilla
+del Sprint 4 cargada (`node scripts/cargar-semilla-sprint4.js`). Los escenarios de la sección 4 se
+ejecutaron con `node scripts/validar-reportes-extremo-a-extremo.js` y el contenido del archivo PDF
+se comprobó con `node scripts/comprobar-pdf-exportado.js`. Los 10 escenarios automatizados
+terminaron en correcto y la suite completa se ejecutó con `npm test` en `backend/`.*
+
 | Escenario | Resultado | Observaciones | Fecha |
 | --------- | --------- | ------------- | ----- |
-| 4.1 Reporte de clientes | | | |
-| 4.2 Reporte de membresías | | | |
-| 4.3 Reporte de pagos | | | |
-| 4.4 Reporte de adeudos | | | |
-| 4.5 Reporte de accesos | | | |
-| 4.6 Exportación a PDF | | | |
-| 4.7 Auditoría | | | |
-| 4.8 Permisos | | | |
-| 4.9 Validaciones | | | |
-| 4.10 Resultado vacío | | | |
-| 4.11 Interfaz | | | |
-| 5. Suite completa | | | |
-| 6. Cierre del MVP | | | |
+| 4.1 Reporte de clientes | Correcto | 200; 6 filas y total 6, y el listado respeta el filtro de estado | 2026-11-12 |
+| 4.2 Reporte de membresías | Correcto | 200; grupos disjuntos: 2 activas, 2 próximas a vencer, 1 vencida, 1 suspendida o cancelada (total 6) | 2026-11-12 |
+| 4.3 Reporte de pagos | Correcto | 200; 4 pagos completados, ingresos 1.400,00 | 2026-11-12 |
+| 4.4 Reporte de adeudos | Correcto | 200; 2 clientes con adeudo, total 1.450,00 | 2026-11-12 |
+| 4.5 Reporte de accesos | Correcto | 200; solo accesos rechazados | 2026-11-12 |
+| 4.6 Exportación a PDF | Correcto | 200; 2.176 bytes; `attachment; filename="reporte-clientes-2020-01-01-2030-12-31.pdf"`; `X-Reporte-Total-Filas: 7`, `X-Reporte-Filas-Exportadas: 7` y `X-Reporte-Truncado: false` | 2026-11-12 |
+| 4.7 Auditoría | Correcto | 200; 6 registros con generación y exportación | 2026-11-12 |
+| 4.8 Permisos y autenticación | Correcto | Sin token responde 401; los tres roles no autorizados responden 403 | 2026-11-12 |
+| 4.9 Validaciones de entrada | Correcto | Periodo invertido, estado inválido y formato inválido responden 400 `VALIDACION` | 2026-11-12 |
+| 4.10 Resultado vacío | Correcto | 200; 0 filas y total 0 | 2026-11-12 |
+| 4.11 Interfaz | Correcto | Pantalla con cuatro pestañas, totales, tabla paginada, botón de exportar y sección de auditoría, con el tema oscuro compartido; pagos y adeudos muestran cada reporte con sus propias columnas y sus propios totales | 2026-11-12 |
+| Contenido del PDF | Correcto | El archivo contiene el título, las cabeceras de la tabla y los totales; conserva los acentos (`Ángela Núñez Peña`), los totales por estado se imprimen como pares legibles y no incluye datos sensibles | 2026-11-12 |
+| 5. Suite completa | Correcto | 297 pruebas superadas, 0 fallidas, 0 canceladas y 0 omitidas | 2026-11-12 |
+| 6. Cierre del MVP | Correcto | Migración 003 aplicada y registrada; RN-15 a RN-34 incorporadas a `docs/project-context.md` §12; constitución en la versión 1.2.0 con los cuatro sprints | 2026-11-12 |

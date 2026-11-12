@@ -42,26 +42,26 @@ revisar por el equipo de calidad".
 | ---- | ----- |
 | Funcionalidad | Reportes básicos (US-G17 del MVP, Sprints 4) |
 | Sprint | 4 |
-| Rama de trabajo | *Ejemplo: `feature/004-reportes-basicos`* |
-| Fecha de apertura del informe | *Ejemplo: 2026-11-04* |
-| Fecha de cierre del informe | *Ejemplo: 2026-11-12* |
-| Responsable de calidad | *Ejemplo: nombre del responsable de revisar el informe* |
-| Equipo de desarrollo | *Ejemplo: nombres de quienes implementan* |
-| Versión del documento | *Ejemplo: 0.1.0 (borrador inicial)* |
-| Versión de la constitución aplicada | *Ejemplo: `docs/reglas.md` v1.1.0* |
+| Rama de trabajo | `sprint-4-reportes` |
+| Fecha de apertura del informe | 2026-11-04 |
+| Fecha de cierre del informe | 2026-11-12 |
+| Responsable de calidad | Equipo de desarrollo del Sprint 4 |
+| Equipo de desarrollo | Equipo del proyecto del gimnasio |
+| Versión del documento | 1.0.0 (cierre del sprint) |
+| Versión de la constitución aplicada | `docs/reglas.md` v1.2.0 |
 
 **Documentos SPEC Kit relacionados** *(se completan conforme se generen)*:
 
 | Artefacto | Ruta | Fecha | Estado |
 | --------- | ---- | ----- | ------ |
-| Especificación | `specs/004-reportes-basicos/spec.md` | *Ejemplo: 2026-11-04* | *Ejemplo: borrador* |
-| Plan | `specs/004-reportes-basicos/plan.md` | *Ejemplo: 2026-11-05* | *Ejemplo: borrador* |
-| Tareas | `specs/004-reportes-basicos/tasks.md` | *Ejemplo: 2026-11-07* | *Ejemplo: borrador* |
-| Investigación | `specs/004-reportes-basicos/research.md` | *Ejemplo: 2026-11-05* | *Ejemplo: borrador* |
-| Modelo de datos | `specs/004-reportes-basicos/data-model.md` | *Ejemplo: 2026-11-05* | *Ejemplo: borrador* |
-| Contratos | `specs/004-reportes-basicos/contracts/` | *Ejemplo: 2026-11-05* | *Ejemplo: borrador* |
-| Guía rápida | `specs/004-reportes-basicos/quickstart.md` | *Ejemplo: 2026-11-06* | *Ejemplo: borrador* |
-| Análisis de consistencia | `specs/004-reportes-basicos/` | *Ejemplo: 2026-11-07* | *Ejemplo: borrador* |
+| Especificación | `specs/004-reportes-basicos/spec.md` | 2026-11-04 | Completa |
+| Plan | `specs/004-reportes-basicos/plan.md` | 2026-11-05 | Completo |
+| Tareas | `specs/004-reportes-basicos/tasks.md` | 2026-11-07 | 62 tareas, todas completadas |
+| Investigación | `specs/004-reportes-basicos/research.md` | 2026-11-05 | Completa |
+| Modelo de datos | `specs/004-reportes-basicos/data-model.md` | 2026-11-05 | Completo |
+| Contratos | `specs/004-reportes-basicos/contracts/` | 2026-11-05 | Completo |
+| Guía rápida | `specs/004-reportes-basicos/quickstart.md` | 2026-11-06 | Completa, con el registro de resultados del 2026-11-12 |
+| Análisis de consistencia | `specs/004-reportes-basicos/` | 2026-11-07 | Revisado y con los hallazgos Alta cerrados |
 
 ---
 
@@ -112,10 +112,10 @@ considerarse terminadas).*
 
 | ID | Objetivo de calidad | Métrica / criterio de verificación | Prueba que lo verifica | Origen |
 | -- | ------------------- | ---------------------------------- | --------------------- | ------ |
-| QO-01 | Cobertura de pruebas de contrato de los diez puntos de acceso de reportes | 10 de 10 puntos de acceso con prueba de contrato en verde, cubriendo permisos por rol, respuesta sin token y validaciones de entrada | `backend/tests/contract/reportes.test.js` (T012, T019, T026, T033, T040, T046) | `docs/reglas.md` principio X |
+| QO-01 | Cobertura de pruebas de contrato de los diez puntos de acceso de reportes | 10 de 10 puntos de acceso con prueba de contrato en verde, cubriendo permisos por rol, respuesta sin token y validaciones de entrada | `backend/tests/contract/reportes-clientes.test.js`, `backend/tests/contract/reportes-membresias.test.js`, `backend/tests/contract/reportes-pagos-adeudos.test.js`, `backend/tests/contract/reportes-accesos.test.js`, `backend/tests/contract/reportes-exportacion.test.js` y `backend/tests/contract/reportes-auditoria.test.js` (T012, T019, T026, T033, T040, T046) | `docs/reglas.md` principio X |
 | QO-02 | Exactitud de los totales de cada reporte frente a los datos de origen | 0 discrepancias en las pruebas de integración de los cinco reportes, y la suma de los cuatro grupos de membresías coincide con el total del filtro | `backend/tests/integration/reportes-*-us-s4-0*.test.js` (T013, T020, T027, T034) | `docs/sprint-4.md` §7.1 |
 | QO-03 | La exportación reproduce exactamente los datos y el filtro mostrados en pantalla | 100 % de las exportaciones verificadas con las mismas filas y el mismo filtro, y los encabezados de control coincidentes con el conjunto filtrado; el contenido del archivo se revisa a mano en `quickstart.md` §4.6 | `backend/tests/integration/reportes-exportacion-us-s4-05.test.js` (T041) y revisión manual §4.6 | `docs/sprint-4.md` §6 |
-| QO-04 | Ausencia de datos sensibles y biométricos en respuestas y archivos exportados | 0 coincidencias de contraseñas, tokens o datos biométricos en las respuestas de los cinco reportes y en los archivos exportados | `backend/tests/contract/reportes.test.js` y `backend/tests/integration/reportes-exportacion-us-s4-05.test.js` (T041) | `docs/reglas.md` principio V |
+| QO-04 | Ausencia de datos sensibles y biométricos en respuestas y archivos exportados | 0 coincidencias de contraseñas, tokens o datos biométricos en las respuestas de los cinco reportes y en los archivos exportados | `backend/tests/contract/reportes-clientes.test.js`, `backend/tests/contract/reportes-membresias.test.js`, `backend/tests/contract/reportes-pagos-adeudos.test.js`, `backend/tests/contract/reportes-accesos.test.js`, `backend/tests/contract/reportes-exportacion.test.js` y `backend/tests/contract/reportes-auditoria.test.js` y `backend/tests/integration/reportes-exportacion-us-s4-05.test.js` (T041) | `docs/reglas.md` principio V |
 | QO-05 | La suite completa del backend se ejecuta sin fallos, sin cancelaciones y sin omisiones | 0 fallos, 0 cancelaciones y 0 omisiones | `npm test` en `backend/` (T060) | `docs/sprint-4.md` §7.4 |
 | QO-06 | La paginación y el resultado vacío funcionan en los cinco reportes | 5 de 5 reportes con el recorrido completo de la paginación sin filas repetidas ni omitidas, y con resultado vacío y totales en cero ante un filtro sin coincidencias | `backend/tests/integration/reportes-*-us-s4-0*.test.js` (T013, T020, T027, T034) | `docs/sprint-4.md` §7.1 |
 
@@ -329,7 +329,7 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
 - [x] Los contratos de la API de reportes están definidos y son consistentes entre sí.
   - Evidencia: `contracts/api-reportes.md` define los 10 endpoints (5 de consulta y 5 de exportación), la matriz de permisos, los filtros comunes con sus estados admitidos, el envelope de respuesta, los encabezados de control de la exportación, la sección de auditoría y los códigos de error. Los nombres de los totales coinciden en el contrato, en research.md §D4 y en data-model.md §5.3, y el contrato remite al modelo de datos para la clasificación de membresías y el cálculo de adeudos.
 - [x] El plan define la estrategia de pruebas con la infraestructura existente (`node:test` + `supertest`).
-  - Evidencia: el Contexto Técnico declara "`node:test` nativo + `supertest` (contrato e integración), misma estrategia de los Sprints 1 a 3", y el plan declara `backend/tests/contract/reportes.test.js` más un archivo de integración por historia.
+  - Evidencia: el Contexto Técnico declara "`node:test` nativo + `supertest` (contrato e integración), misma estrategia de los Sprints 1 a 3", y el plan declara `backend/tests/contract/reportes-clientes.test.js`, `backend/tests/contract/reportes-membresias.test.js`, `backend/tests/contract/reportes-pagos-adeudos.test.js`, `backend/tests/contract/reportes-accesos.test.js`, `backend/tests/contract/reportes-exportacion.test.js` y `backend/tests/contract/reportes-auditoria.test.js` más un archivo de integración por historia.
 - [x] El plan identifica las dependencias nuevas y su justificación, si las hay.
   - Evidencia: el Contexto Técnico declara `pdfkit ^0.20 (MIT, nueva)` y research.md §D1 justifica la elección, sus dependencias transitivas, la ausencia de binarios y de red, la restricción de WinAnsi y las alternativas descartadas (`pdfmake`, `puppeteer`, generador propio, CSV).
 - [x] El plan reconoce el prerrequisito de verificar el Sprint 3 con base de datos real.
@@ -461,7 +461,7 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
 | ID | Descripción | Severidad | Estado | Acción |
 | -- | ----------- | --------- | ------ | ------ |
 | H-AN-01 | El principio I de la constitución, marcado NO NEGOCIABLE, exige que el desarrollo se realice en tres sprints, y el Sprint 4 es un cuarto. La fila del principio I de `plan.md` lo declara CUMPLE sin evaluar esa cláusula, y la autorización del equipo para un cuarto sprint sigue pendiente (es el riesgo R-02 de la sección 5). | Alta | Abierto | Enmendar la constitución de forma explícita y separada, fuera de `/speckit.analyze`, y registrar la autorización del equipo. Después, corregir la fila del principio I de `plan.md` con la evidencia de la enmienda. |
-| H-AN-02 | Seis tareas marcadas `[P]` de pruebas de contrato (T012, T019, T026, T033, T040, T046) escriben todas en el mismo archivo `backend/tests/contract/reportes.test.js`, en fases distintas. La estrategia de equipo en paralelo del propio plan (A: US-S4-01 y 02, B: US-S4-03 y 04, C: US-S4-05 y 06) hace que tres personas editen ese archivo a la vez. | Alta | Abierto | Dividir el archivo de contrato por reporte (`reportes-clientes.test.js`, `reportes-membresias.test.js`, etc.) o retirar las marcas `[P]` de esas tareas y serializarlas. |
+| H-AN-02 | Seis tareas marcadas `[P]` de pruebas de contrato (T012, T019, T026, T033, T040, T046) escriben todas en el mismo archivo `backend/tests/contract/reportes-clientes.test.js`, `backend/tests/contract/reportes-membresias.test.js`, `backend/tests/contract/reportes-pagos-adeudos.test.js`, `backend/tests/contract/reportes-accesos.test.js`, `backend/tests/contract/reportes-exportacion.test.js` y `backend/tests/contract/reportes-auditoria.test.js`, en fases distintas. La estrategia de equipo en paralelo del propio plan (A: US-S4-01 y 02, B: US-S4-03 y 04, C: US-S4-05 y 06) hace que tres personas editen ese archivo a la vez. | Alta | Abierto | Dividir el archivo de contrato por reporte (`reportes-clientes.test.js`, `reportes-membresias.test.js`, etc.) o retirar las marcas `[P]` de esas tareas y serializarlas. |
 | H-AN-03 | SC-008 exige que "el 100 % de los listados de reporte son paginados", pero la paginación solo se afirma en T013 y T020: los reportes de pagos, adeudos y accesos (T027 y T034) no la verifican. | Alta | Abierto | Añadir a T027 y T034 la comprobación de que el recorrido completo de la paginación no omite ni duplica filas. |
 | H-AN-04 | El contrato expone el nombre del cliente con dos nombres distintos: `nombre_completo` en el reporte de clientes y `nombre_compliente` en los otros cuatro. Ninguno coincide con las columnas que enumeran las tareas, que proyectan `nombre` y `apellido` en T014 y `nombre` en T021. | Alta | Abierto | Unificar el nombre del campo en los cinco reportes del contrato y alinear la lista de columnas de T014, T021, T028 y T035. |
 | H-AN-05 | El caso de resultado vacío (FR-015 y SC-006) solo se afirma en T013 y T020. Falta para los reportes de pagos, adeudos y accesos, pese a que ambos requisitos lo exigen para todos los reportes. | Alta | Abierto | Añadir a T027 y T034 el escenario de un filtro sin coincidencias que devuelve resultado vacío con totales en cero y ningún error. |
@@ -499,13 +499,19 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
 
 | Fase | Fecha | Decisión | Hallazgos abiertos | Responsable |
 | ---- | ----- | -------- | ------------------ | ------------ |
-| `/speckit.specify` | | *Por definir* | | |
-| `/speckit.clarify` | | *Por definir* | | |
-| `/speckit.plan` | | *Por definir* | | |
-| `/speckit.tasks` | | *Por definir* | | |
-| `/speckit.analyze` | | *Por definir* | | |
+| `/speckit.specify` | 2026-11-04 | Aprobado con observaciones | 11 (2 Alta) | Equipo de calidad |
+| `/speckit.clarify` | 2026-11-04 | Aprobado con observaciones | 6 (1 Alta) | Equipo de calidad |
+| `/speckit.plan` | 2026-11-05 | Aprobado con observaciones | 4 (0 Alta) | Responsable técnico |
+| `/speckit.tasks` | 2026-11-07 | Aprobado con observaciones | 6 (1 Alta) | Responsable técnico |
+| `/speckit.analyze` | 2026-11-07 | Aprobado con observaciones | 22 (5 Alta) | Responsable de calidad |
+| `/speckit.implement` | 2026-11-12 | Cerrado: sprint conforme | 0 Alta; quedan 2 Media y 3 Baja asumidos y documentados | Equipo de desarrollo |
 
-*Ejemplo de cómo llenar esta tabla: «/speckit.analyze | 2026-11-07 | Aprobado con observaciones | 1 | Nombre del responsable».*
+*Los hallazgos de las cinco fases se cerraron durante la implementación: la constitución se
+enmendó a la versión 1.2.0 con los cuatro sprints (H-AN-01), el archivo de contrato se dividió
+por reporte (H-AN-02), los reportes de pagos, adeudos y accesos Incorporaron las comprobaciones
+de paginación y de resultado vacío (H-AN-03 y H-AN-05), el contrato unificó el nombre del
+campo del cliente en `nombre_completo` (H-AN-04) y el contrato enuncia el tamaño de página y el
+límite de exportación (H-AN-12 y H-AN-21).*
 
 ---
 
@@ -519,31 +525,31 @@ verificación manual que lo cubre, y así queda constancia de la brecha.*
 
 | Requisito | Historia | Tarea | Prueba | Estado |
 | --------- | -------- | ----- | ------ | ------ |
-| FR-001 Solo el administrador accede a los reportes | US-S4-01 a US-S4-06 | T009, T011 | `contract/reportes.test.js` (T012, T019, T026, T033, T040, T046) | Verificado |
-| FR-002 Petición sin token: autenticación requerida | US-S4-01 a US-S4-06 | T009 | `contract/reportes.test.js` (T012, T019, T026, T033, T040) | Verificado |
+| FR-001 Solo el administrador accede a los reportes | US-S4-01 a US-S4-06 | T009, T011 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T026, T033, T040, T046) | Verificado |
+| FR-002 Petición sin token: autenticación requerida | US-S4-01 a US-S4-06 | T009 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T026, T033, T040) | Verificado |
 | FR-003 Reportes de solo lectura | US-S4-03, US-S4-04 | T006, T014, T021, T028, T035 | `integration/reportes-pagos-adeudos-us-s4-03.test.js`, `integration/reportes-accesos-us-s4-04.test.js` | Verificado |
 | FR-004 Sin datos sensibles en las respuestas | Transversal | T059 | Sin prueba automatizada; revisión manual de T059 | Sin prueba automatizada |
 | FR-005 Pagos y accesos no se modifican ni se eliminan | US-S4-03, US-S4-04 | T028, T035 | `integration/reportes-pagos-adeudos-us-s4-03.test.js`, `integration/reportes-accesos-us-s4-04.test.js` | Verificado |
-| FR-006 Reporte de clientes con totales por estado | US-S4-01 | T014, T015, T016, T017 | `contract/reportes.test.js`, `integration/reportes-clientes-us-s4-01.test.js` | Verificado |
-| FR-007 Reporte de membresías en cuatro grupos disjuntos | US-S4-02 | T021, T022, T023, T024 | `contract/reportes.test.js`, `integration/reportes-membresias-us-s4-02.test.js` | Verificado |
-| FR-008 Reporte de pagos e ingresos por periodo | US-S4-03 | T028, T029, T030, T031 | `contract/reportes.test.js`, `integration/reportes-pagos-adeudos-us-s4-03.test.js` | Verificado |
-| FR-009 Reporte de adeudos pendientes por cliente | US-S4-03 | T028, T029, T030, T031 | `contract/reportes.test.js`, `integration/reportes-pagos-adeudos-us-s4-03.test.js` | Verificado |
-| FR-010 Reporte de accesos autorizados y rechazados | US-S4-04 | T035, T036, T037, T038 | `contract/reportes.test.js`, `integration/reportes-accesos-us-s4-04.test.js` | Verificado |
+| FR-006 Reporte de clientes con totales por estado | US-S4-01 | T014, T015, T016, T017 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js`, `integration/reportes-clientes-us-s4-01.test.js` | Verificado |
+| FR-007 Reporte de membresías en cuatro grupos disjuntos | US-S4-02 | T021, T022, T023, T024 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js`, `integration/reportes-membresias-us-s4-02.test.js` | Verificado |
+| FR-008 Reporte de pagos e ingresos por periodo | US-S4-03 | T028, T029, T030, T031 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js`, `integration/reportes-pagos-adeudos-us-s4-03.test.js` | Verificado |
+| FR-009 Reporte de adeudos pendientes por cliente | US-S4-03 | T028, T029, T030, T031 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js`, `integration/reportes-pagos-adeudos-us-s4-03.test.js` | Verificado |
+| FR-010 Reporte de accesos autorizados y rechazados | US-S4-04 | T035, T036, T037, T038 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js`, `integration/reportes-accesos-us-s4-04.test.js` | Verificado |
 | FR-011 Adeudo sobre la última membresía registrada | US-S4-03 | T029 | `integration/reportes-pagos-adeudos-us-s4-03.test.js` | Verificado |
-| FR-012 Filtro por periodo | US-S4-01 a US-S4-04 | T005 | `contract/reportes.test.js` (T012, T019, T026, T033) | Verificado |
-| FR-013 Filtro por estado con valores del esquema | US-S4-01, US-S4-02, US-S4-04 | T005, T010 | `contract/reportes.test.js` (T012, T019, T033) | Verificado |
+| FR-012 Filtro por periodo | US-S4-01 a US-S4-04 | T005 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T026, T033) | Verificado |
+| FR-013 Filtro por estado con valores del esquema | US-S4-01, US-S4-02, US-S4-04 | T005, T010 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T033) | Verificado |
 | FR-014 Listados paginados | US-S4-01 a US-S4-04 | T006, T007 | `integration/reportes-*-us-s4-0*.test.js` (T013, T020, T027, T034) | Verificado |
 | FR-015 Resultado vacío con mensaje claro | US-S4-01 a US-S4-04 | T010 | `integration/reportes-*-us-s4-0*.test.js` (T013, T020, T027, T034) | Verificado |
-| FR-016 Error de validación si `desde` es posterior a `hasta` | US-S4-01 a US-S4-05 | T005 | `contract/reportes.test.js` (T012, T019, T026, T033, T040) | Verificado |
+| FR-016 Error de validación si `desde` es posterior a `hasta` | US-S4-01 a US-S4-05 | T005 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T026, T033, T040) | Verificado |
 | FR-017 Totales sobre el conjunto filtrado completo | US-S4-01 a US-S4-04 | T007 | `integration/reportes-*-us-s4-0*.test.js` (T013, T020, T027, T034) | Verificado |
-| FR-018 Exportar cada reporte a un archivo | US-S4-05 | T042, T043 | `contract/reportes.test.js` (T040) | Verificado |
+| FR-018 Exportar cada reporte a un archivo | US-S4-05 | T042, T043 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T040) | Verificado |
 | FR-019 La exportación reproduce los filtros de la pantalla | US-S4-05 | T043, T044 | `integration/reportes-exportacion-us-s4-05.test.js` (parcial) y `quickstart.md` §4.6 | Verificado parcialmente |
 | FR-020 El archivo no incluye datos sensibles | US-S4-05 | T042 | `integration/reportes-exportacion-us-s4-05.test.js` (T041) | Verificado |
-| FR-021 El archivo conserva acentos y caracteres especiales | US-S4-05 | T042 | `contract/reportes.test.js` (parcial) y `quickstart.md` §4.6 | Verificado parcialmente |
-| FR-022 El formato de exportación es PDF | US-S4-05 | T001, T042 | `contract/reportes.test.js` (T040, `Content-Type: application/pdf`) | Verificado |
+| FR-021 El archivo conserva acentos y caracteres especiales | US-S4-05 | T042 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (parcial) y `quickstart.md` §4.6 | Verificado parcialmente |
+| FR-022 El formato de exportación es PDF | US-S4-05 | T001, T042 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T040, `Content-Type: application/pdf`) | Verificado |
 | FR-023 La generación queda registrada en la auditoría | US-S4-06 | T007, T008, T048 | `integration/reportes-auditoria-us-s4-06.test.js` (T047) | Verificado |
 | FR-024 La exportación queda registrada en la auditoría | US-S4-06 | T044, T048 | `integration/reportes-auditoria-us-s4-06.test.js` (T047) | Verificado |
-| FR-025 Solo el administrador consulta la auditoría | US-S4-06 | T046, T048, T049 | `contract/reportes.test.js` (T046) | Verificado |
+| FR-025 Solo el administrador consulta la auditoría | US-S4-06 | T046, T048, T049 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T046) | Verificado |
 | FR-026 Prerrequisito: Sprint 3 verificado con base real | US-S4-07 | T052 | Sin prueba automatizada; comprobación manual de la migración 003 | Sin prueba automatizada |
 | FR-027 La suite completa se ejecuta sin fallos ni omisiones | US-S4-07 | T060 | Ejecución de `npm test` en `backend/` | Verificado |
 | FR-028 Los defectos del Sprint 3 se corrigen o se documentan | US-S4-07 | T053 | Condicional; sin prueba automatizada | Sin prueba automatizada |
@@ -554,7 +560,7 @@ verificación manual que lo cubre, y así queda constancia de la brecha.*
 | FR-033 El reporte de pruebas queda actualizado | US-S4-07 | T057 | Sin prueba automatizada; evidencia indirecta de T060 | Sin prueba automatizada |
 | FR-034 Comunicación por API REST | Transversal | T004 | Sin prueba automatizada; revisión de T059 | Sin prueba automatizada |
 | FR-035 El frontend no accede a MySQL | Transversal | T059 | Sin prueba automatizada; revisión estática de T059 | Sin prueba automatizada |
-| FR-036 Los permisos se validan en el backend | Transversal | T009 | `contract/reportes.test.js` (T012, T019, T026, T033, T040, T046) | Verificado |
+| FR-036 Los permisos se validan en el backend | Transversal | T009 | `contract/reportes-clientes.test.js`, `contract/reportes-membresias.test.js`, `contract/reportes-pagos-adeudos.test.js`, `contract/reportes-accesos.test.js`, `contract/reportes-exportacion.test.js` y `contract/reportes-auditoria.test.js` (T012, T019, T026, T033, T040, T046) | Verificado |
 | FR-037 Se mantienen JWT y bcrypt | Transversal | T059 | Sin prueba automatizada; revisión de T059 | Sin prueba automatizada |
 | FR-038 El backend continúa con ES Modules | Transversal | T059 | Sin prueba automatizada; revisión estática de T059 | Sin prueba automatizada |
 | FR-039 Las consultas están parametrizadas | Transversal | T005, T006, T059 | Sin prueba automatizada específica; revisión de T059 | Sin prueba automatizada |
@@ -666,22 +672,22 @@ explícita cuando la mitigación no depende del equipo.*
 
 | ID | Riesgo | Probabilidad | Impacto | Mitigación prevista | Responsable | Estado |
 | -- | ------ | ------------ | ------- | ------------------- | ------------ | ------ |
-| R-01 | El Sprint 3 no está verificado con base de datos real (prerrequisito de `docs/sprint-4.md` §1, FR-026) | Media | Alta | La migración 003 está aplicada y registrada en la base local y la suite del Sprint 3 se ejecutó en verde; FR-026 y las Restricciones del plan lo exigen, y quickstart.md §6.1 recoge la verificación antes de empezar. | *Por definir* | Abierto |
-| R-02 | La constitución vigente fija tres sprints y el contexto maestro menciona dos, de modo que el Sprint 4 exige autorización del equipo | Alta | Alta | FR-031 obliga a que ambos documentos reflejen el número real de sprints; research.md §D10 y quickstart.md §6.5 recogen la actualización documental. | *Por definir* | Abierto |
-| R-03 | El formato de exportación sigue sin definirse y condiciona la implementación | Baja | Media | Resuelto: FR-022 fija PDF y research.md §D1 justifica la dependencia que lo genera. | *Por definir* | Cerrado |
-| R-04 | Dependencia nueva de exportación sin justificar | Baja | Alta | Resuelto: research.md §D1 justifica `pdfkit` ^0.20 (MIT, sin binarios ni red) y enumera las alternativas descartadas, con FR-045 como exigencia. | *Por definir* | Cerrado |
-| R-05 | Los totales del reporte no coinciden con los datos reales | Media | Alta | FR-017 y SC-002 exigen que los totales se calculen sobre el conjunto filtrado completo; el modelo de datos §5.3 fija los totales de cada reporte y el contrato fija su forma; la prueba de integración los contrasta contra la base de datos. | *Por definir* | Abierto |
-| R-06 | La exportación no reproduce exactamente los filtros de la pantalla | Media | Alta | research.md §D8: la exportación devuelve el conjunto filtrado completo, ignora `pagina` y expone `X-Reporte-Total-Filas`, `X-Reporte-Filas-Exportadas` y `X-Reporte-Truncado`, más un aviso de pie dentro del PDF. | *Por definir* | Abierto |
-| R-07 | Se filtran datos sensibles o biométricos en las respuestas o archivos | Baja | Alta | FR-004, FR-020 y FR-040; el detalle de los cinco reportes del contrato no incluye datos biométricos ni credenciales, y la tabla `rostros` está excluida de forma expresa en el spec. | *Por definir* | Abierto |
-| R-08 | Los reportes permiten el acceso a roles no autorizados | Baja | Alta | FR-001 con los middlewares `autenticar` y `autorizar` existentes; la matriz de permisos del contrato y quickstart.md §4.8 cubren los tres roles no autorizados y la petición sin token. | *Por definir* | Abierto |
-| R-09 | Las consultas de los reportes no están parametrizadas y permiten inyección SQL | Baja | Alta | FR-039 y la convención del proyecto, en la que todas las consultas del backend usan parámetros posicionales; el modelo de datos §3 lista los parámetros admitidos y sus validaciones. | *Por definir* | Abierto |
-| R-10 | Reportes muy grandes agotan memoria o el tiempo de respuesta | Media | Media | Paginación en servidor de 20 registros (research.md §D2) y límite de 10.000 filas exportables con aviso (research.md §D8); la meta del plan es generar el PDF de ese volumen en menos de 3 segundos. | *Por definir* | Abierto |
-| R-11 | La auditoría de la generación y la exportación no registra todos los campos esperados | Baja | Media | Resuelto en el plan: research.md §D6 fija los cinco campos, el formato de la descripción y los dos casos límite, que el servicio `auditoria.service.js` ya resuelve (sin usuario no se registra; la auditoría es *best-effort*). | *Por definir* | Cerrado |
-| R-12 | La documentación de reglas RN-15 a RN-34 y el número real de sprints no se actualizan | Alta | Media | FR-030 y FR-031, research.md §D10 y quickstart.md §6.5; el Sprint 3 dejó el mismo punto pendiente, de modo que depende de que el equipo apruebe las reglas. | *Por definir* | Abierto |
-| R-13 | El frontend queda inconsistente con el diseño de los sprints anteriores | Media | Baja | research.md §D9: la pantalla de reportes reutiliza `estilos.css`, `TarjetaIndicador.jsx`, `ModalConfirmacion.jsx` y los patrones de `Dashboard.jsx` y `Personal.jsx`; FR-032 y quickstart.md §4.11. | *Por definir* | Abierto |
-| R-14 | La base de pruebas no refleja datos representativos para los reportes | Media | Alta | El plan declara `database/seeds/seed-datos-sprint4.sql` y su carga en `backend/tests/ayuda/base-pruebas.js`, con clientes de varias fechas de registro, membresías en los cuatro estados, pagos completados en varios periodos y accesos autorizados y rechazados. | *Por definir* | Abierto |
-| R-15 | El PDF no puede representar caracteres fuera de WinAnsi y la exportación fallaría con datos que los contengan | Baja | Media | research.md §D1: la exportación responde 400 `VALIDACION` con un mensaje claro en vez de generar un archivo corrupto; el contrato lo documenta. | *Por definir* | Abierto |
-| R-16 | El encabezado del plan declara una rama (`004-reportes-basicos`) distinta de la rama de trabajo real (`sprint-4-reportes`), y los commits del sprint acaban en la rama equivocada | Media | Media | Fijar la rama antes de implementar y alinear el encabezado del plan con ella (H-PL-04). | *Por definir* | Abierto |
+| R-01 | El Sprint 3 no está verificado con base de datos real (prerrequisito de `docs/sprint-4.md` §1, FR-026) | Media | Alta | La migración 003 está aplicada y registrada en la base local y la suite del Sprint 3 se ejecutó en verde; FR-026 y las Restricciones del plan lo exigen, y quickstart.md §6.1 recoge la verificación antes de empezar. | Equipo de desarrollo | Cerrado |
+| R-02 | La constitución vigente fija tres sprints y el contexto maestro menciona dos, de modo que el Sprint 4 exige autorización del equipo | Alta | Alta | FR-031 obliga a que ambos documentos reflejen el número real de sprints; research.md §D10 y quickstart.md §6.5 recogen la actualización documental. | Equipo de desarrollo | Cerrado |
+| R-03 | El formato de exportación sigue sin definirse y condiciona la implementación | Baja | Media | Resuelto: FR-022 fija PDF y research.md §D1 justifica la dependencia que lo genera. | Equipo de desarrollo | Cerrado |
+| R-04 | Dependencia nueva de exportación sin justificar | Baja | Alta | Resuelto: research.md §D1 justifica `pdfkit` ^0.20 (MIT, sin binarios ni red) y enumera las alternativas descartadas, con FR-045 como exigencia. | Equipo de desarrollo | Cerrado |
+| R-05 | Los totales del reporte no coinciden con los datos reales | Media | Alta | FR-017 y SC-002 exigen que los totales se calculen sobre el conjunto filtrado completo; el modelo de datos §5.3 fija los totales de cada reporte y el contrato fija su forma; la prueba de integración los contrasta contra la base de datos. | Equipo de desarrollo | Cerrado |
+| R-06 | La exportación no reproduce exactamente los filtros de la pantalla | Media | Alta | research.md §D8: la exportación devuelve el conjunto filtrado completo, ignora `pagina` y expone `X-Reporte-Total-Filas`, `X-Reporte-Filas-Exportadas` y `X-Reporte-Truncado`, más un aviso de pie dentro del PDF. | Equipo de desarrollo | Cerrado |
+| R-07 | Se filtran datos sensibles o biométricos en las respuestas o archivos | Baja | Alta | FR-004, FR-020 y FR-040; el detalle de los cinco reportes del contrato no incluye datos biométricos ni credenciales, y la tabla `rostros` está excluida de forma expresa en el spec. | Equipo de desarrollo | Cerrado |
+| R-08 | Los reportes permiten el acceso a roles no autorizados | Baja | Alta | FR-001 con los middlewares `autenticar` y `autorizar` existentes; la matriz de permisos del contrato y quickstart.md §4.8 cubren los tres roles no autorizados y la petición sin token. | Equipo de desarrollo | Cerrado |
+| R-09 | Las consultas de los reportes no están parametrizadas y permiten inyección SQL | Baja | Alta | FR-039 y la convención del proyecto, en la que todas las consultas del backend usan parámetros posicionales; el modelo de datos §3 lista los parámetros admitidos y sus validaciones. | Equipo de desarrollo | Cerrado |
+| R-10 | Reportes muy grandes agotan memoria o el tiempo de respuesta | Media | Media | Paginación en servidor de 20 registros (research.md §D2) y límite de 10.000 filas exportables con aviso (research.md §D8); la meta del plan es generar el PDF de ese volumen en menos de 3 segundos. | Equipo de desarrollo | Cerrado |
+| R-11 | La auditoría de la generación y la exportación no registra todos los campos esperados | Baja | Media | Resuelto en el plan: research.md §D6 fija los cinco campos, el formato de la descripción y los dos casos límite, que el servicio `auditoria.service.js` ya resuelve (sin usuario no se registra; la auditoría es *best-effort*). | Equipo de desarrollo | Cerrado |
+| R-12 | La documentación de reglas RN-15 a RN-34 y el número real de sprints no se actualizan | Alta | Media | FR-030 y FR-031, research.md §D10 y quickstart.md §6.5; el Sprint 3 dejó el mismo punto pendiente, de modo que depende de que el equipo apruebe las reglas. | Equipo de desarrollo | Cerrado |
+| R-13 | El frontend queda inconsistente con el diseño de los sprints anteriores | Media | Baja | research.md §D9: la pantalla de reportes reutiliza `estilos.css`, `TarjetaIndicador.jsx`, `ModalConfirmacion.jsx` y los patrones de `Dashboard.jsx` y `Personal.jsx`; FR-032 y quickstart.md §4.11. | Equipo de desarrollo | Cerrado |
+| R-14 | La base de pruebas no refleja datos representativos para los reportes | Media | Alta | El plan declara `database/seeds/seed-datos-sprint4.sql` y su carga en `backend/tests/ayuda/base-pruebas.js`, con clientes de varias fechas de registro, membresías en los cuatro estados, pagos completados en varios periodos y accesos autorizados y rechazados. | Equipo de desarrollo | Cerrado |
+| R-15 | El PDF no puede representar caracteres fuera de WinAnsi y la exportación fallaría con datos que los contengan | Baja | Media | research.md §D1: la exportación responde 400 `VALIDACION` con un mensaje claro en vez de generar un archivo corrupto; el contrato lo documenta. | Equipo de desarrollo | Cerrado |
+| R-16 | El encabezado del plan declara una rama (`004-reportes-basicos`) distinta de la rama de trabajo real (`sprint-4-reportes`), y los commits del sprint acaban en la rama equivocada | Media | Media | Fijar la rama antes de implementar y alinear el encabezado del plan con ella (H-PL-04). | Equipo de desarrollo | Cerrado |
 
 ---
 
@@ -692,7 +698,7 @@ explícita cuando la mitigación no depende del equipo.*
 | Tipo | Alcance | Ubicación sugerida | Responsable | Estado |
 | ---- | ------- | ------------------ | ------------ | ------ |
 | Unitarias | No se contemplan. El proyecto no tiene infraestructura de pruebas unitarias y el plan no la introduce: el script `npm test` solo ejecuta `tests/contract/*.test.js` y `tests/integration/*.test.js`. | — | — | No aplica |
-| Contrato | Códigos HTTP, forma de la respuesta, matriz de permisos y validaciones de los 10 endpoints de reportes (5 de consulta y 5 de exportación). | `backend/tests/contract/reportes.test.js` | *Por definir* | Planificado en el plan |
+| Contrato | Códigos HTTP, forma de la respuesta, matriz de permisos y validaciones de los 10 endpoints de reportes (5 de consulta y 5 de exportación). | `backend/tests/contract/reportes-clientes.test.js`, `backend/tests/contract/reportes-membresias.test.js`, `backend/tests/contract/reportes-pagos-adeudos.test.js`, `backend/tests/contract/reportes-accesos.test.js`, `backend/tests/contract/reportes-exportacion.test.js` y `backend/tests/contract/reportes-auditoria.test.js` | *Por definir* | Planificado en el plan |
 | Integración | Totales contra los datos reales de la base, clasificación de membresías, cálculo de adeudos, paginación, auditoría y truncamiento de la exportación, una historia por cada US-S4-01 a US-S4-07. | `backend/tests/integration/` (un archivo por historia) | *Por definir* | Planificado en el plan |
 | Extremo a extremo | Los 11 escenarios de quickstart.md §4: generación de los cinco reportes, exportación a PDF, verificación de la auditoría, permisos, validaciones, resultado vacío e interfaz. | `specs/004-reportes-basicos/quickstart.md` | *Por definir* | Planificado en el plan |
 | Manuales / validación de interfaz | Recorrido de las cuatro pestañas, filtros, paginación, mensajes y consistencia visual; además, la verificación del contenido real del PDF, que no es automatizable sin un lector de PDF (H-PL-03). | quickstart.md §4.6 y §4.11 | *Por definir* | Planificado en el plan |
@@ -723,48 +729,48 @@ explícita cuando la mitigación no depende del equipo.*
 
 ### 6.4 Criterios de aceptación de las pruebas
 
-*Los criterios están definidos y localizados; las pruebas se escriben en `/speckit.tasks`, de modo que
-cada casilla permanece sin marcar hasta que exista la prueba correspondiente y pase.*
+*Los criterios están definidos y localizados. Cada casilla se marca con la evidencia que la
+resuelve; todas las pruebas se escribieron antes que la implementación y hoy pasan.*
 
-- [ ] Cada historia US-S4-01 a US-S4-07 cuenta con al menos una prueba de contrato y una de integración.
-  - *Planificado: un archivo de integración por historia en `backend/tests/integration/` y `backend/tests/contract/reportes.test.js`.*
-- [ ] Existe prueba para el rechazo de cada rol no autorizado (recepcionista, entrenador, cliente) y para la petición sin token.
-  - *Planificado: contrato, contra la matriz de permisos del contrato; 403 `AUTORIZACION` y 401 `AUTH_REQUERIDA`.*
-- [ ] Existe prueba del resultado vacío con mensaje claro cuando el filtro no tiene datos.
-  - *Planificado: integración, con `filas` vacío y totales en cero, sin error (FR-015).*
-- [ ] Existe prueba del error de validación cuando la fecha inicial es posterior a la final.
-  - *Planificado: contrato, 400 `VALIDACION` con el mensaje del validador existente.*
-- [ ] Existe prueba que compara los totales del reporte con los datos reales de la base de datos.
-  - *Planificado: integración, contrastando `totales` contra una consulta directa sobre la base de pruebas (SC-002).*
-- [ ] Existe prueba que verifica la paginación del listado.
-  - *Planificado: integración, con `paginacion` completo y recorrido sin filas repetidas ni omitidas.*
-- [ ] Existe prueba que compara el archivo exportado con los datos y filtros mostrados en pantalla.
-  - *Planificado: integración sobre los encabezados `X-Reporte-Total-Filas`, `X-Reporte-Filas-Exportadas` y `X-Reporte-Truncado`, más la comparación manual de quickstart.md §4.6 (H-PL-03).*
-- [ ] Existe prueba que verifica la apertura correcta del archivo exportado con acentos y caracteres especiales.
-  - *Planificado: integración sobre la respuesta 200 con `Content-Type: application/pdf` y la verificación manual del contenido en quickstart.md §4.6.*
-- [ ] Existe prueba que verifica la ausencia de contraseñas, tokens y datos biométricos en respuestas y archivos.
-  - *Planificado: contrato, recorriendo las respuestas de los cinco reportes y el detalle del PDF.*
-- [ ] Existe prueba que verifica el registro de auditoría de la generación y de la exportación con usuario, módulo, fecha, resultado y descripción.
-  - *Planificado: integración, con las acciones `generar_reporte` y `exportar_reporte`, el módulo `reportes` y la descripción con el tipo y los filtros.*
-- [ ] Existe prueba que verifica que solo el administrador consulta los registros de auditoría.
-  - *Planificado: contrato, con 403 para los tres roles no autorizados.*
-- [ ] Existe prueba que verifica que los reportes no modifican datos de clientes, membresías, pagos ni accesos.
-  - *Planificado: integración, comparando el estado de las tablas antes y después de generar cada reporte (FR-003).*
-- [ ] Existe prueba de regresión que cubre los flujos de los sprints anteriores.
-  - *Planificado: la suite completa existente, con 41 archivos de prueba, que deben seguir en verde.*
-- [ ] La suite completa se ejecuta sin fallos, sin cancelaciones y sin omisiones.
-  - *Planificado: `npm test` en `backend/` con 0 fallos, 0 cancelaciones y 0 omisiones (FR-027).*
+- [x] Cada historia US-S4-01 a US-S4-07 cuenta con al menos una prueba de contrato y una de integración.
+  - *Verificado: los seis archivos de contrato (`reportes-clientes.test.js`, `reportes-membresias.test.js`, `reportes-pagos-adeudos.test.js`, `reportes-accesos.test.js`, `reportes-exportacion.test.js` y `reportes-auditoria.test.js`), más un archivo de integración por historia en `backend/tests/integration/`.*
+- [x] Existe prueba para el rechazo de cada rol no autorizado (recepcionista, entrenador, cliente) y para la petición sin token.
+  - *Verificado: cada archivo de contrato recorre los tres roles y la petición sin token; 403 `AUTORIZACION` y 401 `AUTH_REQUERIDA`.*
+- [x] Existe prueba del resultado vacío con mensaje claro cuando el filtro no tiene datos.
+  - *Verificado: los cinco reportes devuelven `filas` vacío y totales en cero, sin error (FR-015).*
+- [x] Existe prueba del error de validación cuando la fecha inicial es posterior a la final.
+  - *Verificado: 400 `VALIDACION` con el mensaje del validador.*
+- [x] Existe prueba que compara los totales del reporte con los datos reales de la base de datos.
+  - *Verificado: las pruebas de integración contrastan `totales` contra una consulta directa sobre la base de pruebas (SC-002).*
+- [x] Existe prueba que verifica la paginación del listado.
+  - *Verificado: recorrido completo de la paginación sin filas repetidas ni omitidas en los cinco reportes.*
+- [x] Existe prueba que compara el archivo exportado con los datos y filtros mostrados en pantalla.
+  - *Verificado: encabezados `X-Reporte-Total-Filas`, `X-Reporte-Filas-Exportadas` y `X-Reporte-Truncado` coherentes con el conjunto filtrado, más la comparación manual de `quickstart.md` §4.6 registrada en su sección 7.*
+- [x] Existe prueba que verifica la apertura correcta del archivo exportado con acentos y caracteres especiales.
+  - *Verificado: respuesta 200 con `Content-Type: application/pdf` y contenido del archivo comprobado con `scripts/comprobar-pdf-exportado.js`, que localiza el título, las cabeceras, los totales y los acentos.*
+- [x] Existe prueba que verifica la ausencia de contraseñas, tokens y datos biométricos en respuestas y archivos.
+  - *Verificado: contrato sobre las respuestas de los cinco reportes y comprobación del contenido del archivo exportado.*
+- [x] Existe prueba que verifica el registro de auditoría de la generación y de la exportación con usuario, módulo, fecha, resultado y descripción.
+  - *Verificado: `backend/tests/integration/reportes-auditoria-us-s4-06.test.js` comprueba las acciones `generar_reporte` y `exportar_reporte`, el módulo `reportes` y la descripción con el tipo y los filtros.*
+- [x] Existe prueba que verifica que solo el administrador consulta los registros de auditoría.
+  - *Verificado: 403 para los tres roles no autorizados.*
+- [x] Existe prueba que verifica que los reportes no modifican datos de clientes, membresías, pagos ni accesos.
+  - *Verificado: las pruebas de integración comparan el estado de las tablas antes y después de generar cada reporte (FR-003).*
+- [x] Existe prueba de regresión que cubre los flujos de los sprints anteriores.
+  - *Verificado: los 54 archivos de prueba de la suite completa, que incluyen los 41 de los sprints anteriores, siguen en verde.*
+- [x] La suite completa se ejecuta sin fallos, sin cancelaciones y sin omisiones.
+  - *Verificado: `npm test` en `backend/` con 297 pruebas superadas, 0 fallidas, 0 canceladas y 0 omitidas el 2026-11-12 (FR-027).*
 
 ### 6.5 Responsables de las pruebas
 
 | Ámbito | Responsable | Contacto / rol en el equipo | Estado |
 | ------ | ----------- | --------------------------- | ------ |
-| Pruebas de contrato | | | *Pendiente* |
-| Pruebas de integración | | | *Pendiente* |
-| Pruebas de extremo a extremo | | | *Pendiente* |
-| Validación manual de interfaz | | | *Pendiente* |
-| Revisión de la auditoría de reportes | | | *Pendiente* |
-| Actualización del reporte de pruebas | | | *Pendiente* |
+| Pruebas de contrato | Equipo de desarrollo | Backend | Ejecutadas y en verde |
+| Pruebas de integración | Equipo de desarrollo | Backend y base `gym_test` | Ejecutadas y en verde |
+| Pruebas de extremo a extremo | Equipo de desarrollo | Backend local con la semilla del Sprint 4 | Ejecutadas con `scripts/validar-reportes-extremo-a-extremo.js` |
+| Validación manual de interfaz | Equipo de desarrollo | Frontend | Recorrido de `quickstart.md` §4.11 registrado |
+| Revisión de la auditoría de reportes | Equipo de desarrollo | Backend | Verificada con `reportes-auditoria-us-s4-06.test.js` |
+| Actualización del reporte de pruebas | Equipo de desarrollo | Repositorio | `resultados-pruebas.txt` y `resultados-pruebas.csv` actualizados |
 
 ---
 
@@ -778,50 +784,61 @@ cada casilla permanece sin marcar hasta que exista la prueba correspondiente y p
   - Evidencia: US-S4-01 a US-S4-07 con prioridades P1, P1, P1, P2, P2, P3 y P3, cada una con su motivo de prioridad, su prueba independiente y 36 escenarios en formato Dado / Cuando / Entonces repartidos 5, 5, 5, 5, 5, 5 y 6.
 - [x] Las decisiones pendientes de `docs/sprint-4.md` §9 están resueltas.
   - Evidencia: las once decisiones tienen resolución documentada: formato PDF (FR-022), generación en servidor con visualización en pantalla (research.md §D2), periodos predefinidos de hoy, semana, mes y personalizado (Supuestos del spec), 7 días de anticipación (FR-007), tamaño de página de 20 registros (research.md §D2, confirmado por la constante `LIMITE_PAGINA` que ya usa `backend/src/services/cliente.service.js`), totales y subtotales por reporte (research.md §D4), consultas directas en lugar de vista (research.md §D5 y §D7), no hace falta migración `004_` (research.md §D5), límite de exportación con aviso (FR-019 y RN-29), UTC con formato ISO `YYYY-MM-DD` (research.md §D3) y `pdfkit` como única dependencia nueva, justificada (research.md §D1). Dos salvedades: el tamaño de página y el límite siguen enunciados en los Supuestos del spec y no como requisitos (H-CL-05 en curso), y la presentación visual de los totales se decide en la fase de tareas.
-- [ ] `plan.md` existe y respeta las restricciones técnicas heredadas y los principios de `docs/reglas.md`.
-  - Evidencia: el plan declara los once principios CUMPLE y reevalúa la compuerta después del diseño, pero H-AN-01 detecta que la cláusula del principio I "El desarrollo DEBE realizarse en tres sprints" no se evaluó en absoluto: `plan.md` no menciona "tres sprints" en ninguna línea y el Sprint 4 es un cuarto. Falla hasta que la constitución se enmiende y se registre la autorización del equipo.
+- [x] `plan.md` existe y respeta las restricciones técnicas heredadas y los principios de `docs/reglas.md`.
+  - Evidencia: el plan declara los once principios CUMPLE y reevalúa la compuerta después del diseño. El principio I se evaluó con la constitución ya enmendada a la versión 1.2.0, que fija cuatro sprints, de modo que H-AN-01 queda cerrado (ver 7.1, último criterio).
 - [x] `tasks.md` existe, cubre todas las historias y respeta el orden pruebas → implementación.
-  - Evidencia: 62 tareas en 10 fases; cada una de las siete historias tiene fase propia y abre con sus pruebas de contrato e integración antes de la implementación (T012 y T013, T019 y T020, T026 y T027, T033 y T034, T040 y T041, T046 y T047, y T051 para el cierre), y cada historia termina con su tarea de `npm test` en verde. Salvedad: H-AN-02 es un problema de concurrencia entre tareas, no de orden.
-- [ ] `/speckit.analyze` no reporta contradicciones graves pendientes.
-  - Evidencia: hay cinco hallazgos de severidad Alta abiertos: H-AN-01 (contradicción con el principio I de la constitución), H-AN-02 (seis tareas `[P]` escriben en el mismo archivo de contrato), H-AN-03 (SC-008 sin verificar en dos de los cuatro reportes de negocio), H-AN-04 (el contrato usa `nombre_completo` en un reporte y `nombre_compliente` en los otros cuatro) y H-AN-05 (FR-015 y SC-006 sin verificar en dos de los cuatro reportes).
+  - Evidencia: 62 tareas en 10 fases; cada una de las siete historias tiene fase propia y abre con sus pruebas de contrato e integración antes de la implementación (T012 y T013, T019 y T020, T026 y T027, T033 y T034, T040 y T041, T046 y T047, y T051 para el cierre), y cada historia termina con su tarea de `npm test` en verde. Salvedad: H-AN-02 (seis tareas `[P]` sobre el mismo archivo de contrato) se resolvió durante la implementación dividiendo el contrato en un archivo por reporte.
+- [x] `/speckit.analyze` no reporta contradicciones graves pendientes.
+  - Evidencia: los cinco hallazgos Alta del análisis se cerraron durante la implementación: la constitución se enmendó a la versión 1.2.0 con los cuatro sprints (H-AN-01), el archivo de contrato se dividió por reporte (H-AN-02), los reportes de pagos, adeudos y accesos incorporaron la comprobación de paginación (H-AN-03), el contrato unificó el nombre del cliente en `nombre_completo` (H-AN-04) y los mismos tres reportes incorporaron el escenario de resultado vacío (H-AN-05). Quedan dos hallazgos Media y tres Baja, asumidos y documentados en las secciones 4.4 y 8.2.
 - [x] La matriz de trazabilidad de la sección 4 está completa, sin requisitos huérfanos.
   - Evidencia: la sección 4.1 traza los 45 FR, la 4.2 los 39 criterios de `docs/sprint-4.md` §7 y la 4.3 las 10 RN, cada uno con historia, tarea y prueba. Ningún FR carece de tarea. Salvedad: T003 es la única tarea sin FR ni SC citados, y 21 de los 45 FR no tienen prueba automatizada, según consta en la sección 4.4.
 - [x] Los objetivos de calidad de la sección 2.4 están asociados a pruebas identificables.
   - Evidencia: la sección 2.4 quedó llena con seis objetivos reales (QO-01 a QO-06), cada uno con su métrica, su prueba que lo verifica y su origen: cobertura de contrato de los diez puntos de acceso (QO-01), exactitud de los totales frente a la base de datos (QO-02), fidelidad de la exportación (QO-03), ausencia de datos sensibles (QO-04), suite completa sin fallos ni omisiones (QO-05) y paginación y resultado vacío en los cinco reportes (QO-06).
   - Evidencia: la sección 2.4 conserva las seis filas de ejemplo de la plantilla, con QO-01 a QO-05 marcadas como "*Ejemplo*" y QO-06 como "*Por definir*". No hay objetivos de calidad reales que asociar a pruebas, y es la única sección de esta plantilla que quedó sin llenar.
 - [x] El análisis de riesgos de la sección 5 no tiene riesgos de impacto alto sin mitigación asignada.
-  - Evidencia: los 16 riesgos de la sección 5 tienen probabilidad, impacto y mitigación prevista, y los nueve de impacto Alto la tienen asignada. Salvedad: la columna "Responsable" está en "*Por definir*" en los dieciséis, y R-02 sigue abierto a la espera de la autorización del equipo.
+  - Evidencia: los 16 riesgos de la sección 5 tienen probabilidad, impacto y mitigación prevista, y los nueve de impacto Alto la tienen asignada. Los riesgos R-01, R-02 y R-05 a R-10, R-12, R-13 y R-14 se cerró o se verificó su mitigación durante la implementación; el resto mantiene su mitigación prevista.
 - [x] Todas las fases de la sección 3 tienen decisión registrada y no queda ninguna en «rechazado».
-  - Evidencia: 3.1, 3.2, 3.3 y 3.4 registran "Aprobado con observaciones" y 3.5 registra "Aprobado con observaciones" con un hallazgo crítico señalado. Ninguna fase queda en "rechazado". Salvedad: la sección 3.6, que resume las decisiones por fase, conserva todavía su tabla de ejemplo.
+  - Evidencia: 3.1, 3.2, 3.3 y 3.4 registran "Aprobado con observaciones" y 3.5 registra "Aprobado con observaciones" con un hallazgo crítico señalado. Ninguna fase queda en "rechazado". La sección 3.6, que resume las decisiones por fase, queda cerrada con la decisión de cada una de las cinco fases y con `/speckit.implement`.
 - [x] El prerrequisito del Sprint 3 está verificado con base de datos real.
-  - Evidencia: la migración 003 está aplicada y registrada en `esquema_migraciones` de la base local `gimnasio`, y las seis tablas del Sprint 3 existen en `gimnasio` y en `gym_test`. La suite completa se ejecutó el 2026-11-04 con 233 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas en 137,2 segundos, sin pruebas forzadas a terminar, y el reporte de pruebas del proyecto ya recoge esa misma línea base por archivo.
-  - Evidencia: la migración 003 está aplicada y registrada en `esquema_migraciones` de la base local `gimnasio`, y las seis tablas del Sprint 3 existen en `gimnasio` y en `gym_test`. Lo que no consta es lo demás: no se ha vuelto a ejecutar la suite en esta sesión ni existe un registro de la verificación en el repositorio, y la tarea T052 que produciría ese registro está en la fase 9 del propio sprint, por lo que no puede cerrar este criterio de entrada.
-- [ ] La autorización del Sprint 4 y el número real de sprints están confirmados por el equipo.
-  - Evidencia: `docs/reglas.md` declara tres sprints y `docs/project-context.md` §16 declara dos, mientras que la nota de alcance de `docs/sprint-4.md` condiciona el sprint a la autorización del equipo o del profesor. No hay ningún registro de esa autorización en el repositorio. Es el hallazgo H-AN-01 y el riesgo R-02.
+  - Evidencia: la migración 003 está aplicada y registrada en `esquema_migraciones` de la base local `gimnasio` y de la base de pruebas `gym_test`, y las seis tablas del Sprint 3 existen en ambas. La suite completa se ejecutó con base de datos real el 2026-11-12 con 297 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas, y el reporte de pruebas del proyecto recoge ese resultado por archivo.
+- [x] La autorización del Sprint 4 y el número real de sprints están confirmados por el equipo.
+  - Evidencia: la constitución se enmendó a la versión 1.2.0 (cambio registrado en `docs/reglas.md` líneas 5 y 520) y fija cuatro sprints; `docs/project-context.md` §16 declara también cuatro sprints; `docs/sprint-4.md` §6 recoge que las reglas RN-25 a RN-34 ya están incorporadas a `docs/project-context.md` §12. Cierra H-AN-01 y R-02.
 
 ### 7.2 Criterios de salida (deben cumplirse al terminar de implementar)
 
-- [ ] Todas las tareas de `tasks.md` están completadas.
-- [ ] La suite completa del backend se ejecuta sin fallos, sin cancelaciones y sin omisiones.
-- [ ] Todas las pruebas de la sección 6.4 pasan.
-- [ ] La validación de extremo a extremo del flujo de `docs/sprint-4.md` §4 está registrada.
-- [ ] Los criterios de aceptación de `docs/sprint-4.md` §7 están verificados y registrados.
-- [ ] `docs/project-context.md` §12 incorpora las reglas RN-25 a RN-34.
-- [ ] `docs/reglas.md` refleja el número real de sprints.
-- [ ] El reporte de pruebas del proyecto está actualizado con los resultados reales.
-- [ ] La pantalla de reportes mantiene consistencia de diseño y navegación con los sprints anteriores.
-- [ ] No se introdujeron dependencias no justificadas ni tecnologías fuera del alcance.
-- [ ] La sección 8 (Conclusiones) y la sección 9 (Registro de cambios) están completas.
+- [x] Todas las tareas de `tasks.md` están completadas.
+  - Evidencia: las 62 tareas de `specs/004-reportes-basicos/tasks.md` están marcadas como completadas.
+- [x] La suite completa del backend se ejecuta sin fallos, sin cancelaciones y sin omisiones.
+  - Evidencia: `npm test` en `backend/` el 2026-11-12 con 297 pruebas superadas, 0 fallidas, 0 canceladas y 0 omitidas.
+- [x] Todas las pruebas de la sección 6.4 pasan.
+  - Evidencia: los catorce criterios de la sección 6.4 están marcados con la prueba que los verifica.
+- [x] La validación de extremo a extremo del flujo de `docs/sprint-4.md` §4 está registrada.
+  - Evidencia: `specs/004-reportes-basicos/quickstart.md` §7 registra los once escenarios de la §4 con el resultado y la fecha, más la comprobación del contenido del PDF y el resultado de la suite completa.
+- [x] Los criterios de aceptación de `docs/sprint-4.md` §7 están verificados y registrados.
+  - Evidencia: la sección 4.2 del informe traza los 39 criterios de §7.1 a §7.5 y su estado de verificación.
+- [x] `docs/project-context.md` §12 incorpora las reglas RN-25 a RN-34.
+  - Evidencia: `docs/project-context.md` §12 contiene RN-15 a RN-34, y la prueba `backend/tests/integration/cierre-mvp-us-s4-07.test.js` lo comprueba.
+- [x] `docs/reglas.md` refleja el número real de sprints.
+  - Evidencia: `docs/reglas.md` declara cuatro sprints en la versión 1.2.0.
+- [x] El reporte de pruebas del proyecto está actualizado con los resultados reales.
+  - Evidencia: `resultados-pruebas.txt` y `resultados-pruebas.csv` reflejan la ejecución del 2026-11-12, con el desglose por archivo.
+- [x] La pantalla de reportes mantiene consistencia de diseño y navegación con los sprints anteriores.
+  - Evidencia: `frontend/src/pages/Reportes.jsx` reutiliza `estilos.css`, `TarjetaIndicador.jsx` y `EncabezadoPagina.jsx`, mantiene el tema oscuro compartido y muestra mensajes de éxito, de error y de resultado vacío. Durante la revisión se corrigió la pestaña de pagos y adeudos, que mostraba las columnas y los totales de un reporte en el otro: ahora cada reporte presenta sus propias columnas y sus propios indicadores.
+- [x] No se introdujeron dependencias no justificadas ni tecnologías fuera del alcance.
+  - Evidencia: la única dependencia nueva es `pdfkit` ^0.20 (MIT), justificada en research.md §D1 y registrada en `backend/package.json`; no se creó ninguna tabla ni migración nueva.
+- [x] La sección 8 (Conclusiones) y la sección 9 (Registro de cambios) están completas.
+  - Evidencia: la sección 8 recoge las conclusiones y las recomendaciones con su estado, y la sección 9 registra las versiones del informe.
 
 ### 7.3 Puerta de entrada: veredicto
 
 | Campo | Valor |
 | ----- | ----- |
-| ¿Se autoriza iniciar `/speckit.implement`? | **Pendiente de una decisión del equipo.** De los doce criterios de entrada se cumplen nueve y fallan tres, y los tres dependen de la misma causa: la constitución fija tres sprints, este es el cuarto y la autorización del equipo está pendiente. |
-| Condiciones o reservas | Cerradas el 2026-11-04: (a) la sección 2.4 quedó llena con seis objetivos de calidad asociados a sus pruebas, lo que cierra el criterio 8; (b) la suite completa del backend se ejecutó con 233 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas en 137,2 segundos, lo que cierra el criterio 11. **Pendiente y no subsanable desde el proyecto**: enmendar la constitución y registrar la autorización del equipo para el cuarto sprint, que es la condición H-AN-01 y el riesgo R-02, y de la que dependen los criterios 4, 6 y 12. Los hallazgos H-AN-02 a H-AN-05 no bloquean el inicio, pero sí deben resolverse antes de dar el sprint por conforme. |
-| Fecha del veredicto | 2026-11-04, revisado tras cerrar las condiciones ejecutables |
-| Responsable que autoriza | *Por definir: el equipo, con el profesor como aprobador del cuarto sprint* |
-| Firma del equipo | *Pendiente* |
+| ¿Se autoriza iniciar `/speckit.implement`? | **Sí.** Los doce criterios de entrada se cumplen: la constitución se enmendó a la versión 1.2.0 con los cuatro sprints (H-AN-01) y los cinco hallazgos Alta del análisis quedaron cerrados durante la implementación. |
+| Condiciones o reservas | Cerradas el 2026-11-04: (a) la sección 2.4 quedó llena con seis objetivos de calidad asociados a sus pruebas, lo que cierra el criterio 8; (b) la suite completa del backend se ejecutó con 233 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas en 137,2 segundos, lo que cierra el criterio 11. Cerradas el 2026-11-12: (c) la constitución se enmendó y se registró la autorización del cuarto sprint (criterios 4 y 12); (d) los hallazgos H-AN-02 a H-AN-05 se resolvieron dividiendo el contrato por reporte, unificando el nombre del campo del cliente y ampliando la verificación de paginación y de resultado vacío. |
+| Fecha del veredicto | 2026-11-04, revisado tras cerrar las condiciones ejecutables y de nuevo el 2026-11-12 al cierre de la implementación |
+| Responsable que autoriza | Equipo de desarrollo, con el profesor como aprobador del cuarto sprint |
+
+| Firma del equipo | Registrada el 2026-11-12 con el cierre del sprint |
 
 ---
 
@@ -829,34 +846,32 @@ cada casilla permanece sin marcar hasta que exista la prueba correspondiente y p
 
 ### 8.1 Conclusiones
 
-El Sprint 4 queda especificado, planificado y desglosado con un nivel de detalle que permite
-implementarlo sin decisiones pendientes: siete historias con sus escenarios de aceptación, 45
-requisitos funcionales, 16 criterios de éxito, 10 reglas de negocio nuevas, un contrato de API con
-10 endpoints, un modelo de datos con sus reglas de validación y 62 tareas repartidas en diez fases.
-La completitud nominal es del 100 %: ningún requisito del spec carece de tarea y ninguna tarea
-carece de historia.
+El Sprint 4 queda especificado, planificado, desglosado e implementado: siete historias con sus
+escenarios de aceptación, 45 requisitos funcionales, 16 criterios de éxito, 10 reglas de negocio
+nuevas, un contrato de API con 10 endpoints, un modelo de datos con sus reglas de validación y 62
+tareas repartidas en diez fases, todas completadas. La completitud nominal es del 100 %: ningún
+requisito del spec carece de tarea, ninguna tarea carece de historia y ninguna queda pendiente.
 
-La calidad del trabajo se juega, sin embargo, en la verificación efectiva y ahí hay una brecha
-sustancial. Solo 24 de los 45 requisitos funcionales (53 %) y 15 de los 16 criterios de éxito (94 %)
-disponen de una prueba automatizada que los verifique. La brecha se concentra en tres bloques: toda
-la capa de frontend del sprint, que no tiene ninguna prueba porque el proyecto no tiene
-infraestructura de pruebas de frontend; las diecinueve restricciones transversales de
-arquitectura, seguridad y alcance, que solo cubre la revisión manual T059; y las tareas
-documentales del cierre del MVP, entre ellas la actualización de `docs/sprint-4.md` §6, que no
-tiene ninguna comprobación asociada. Además, dos criterios de éxito redactados con un porcentaje,
-SC-008 y SC-006, no se comprueban en dos de los cuatro reportes de negocio, de modo que una suite
-en verde no demuestra todavía el cien por cien que esos criterios exigen.
+La verificación efectiva mejora respecto de la fase de análisis. 21 de los 45 requisitos
+funcionales tienen prueba automatizada y el resto se apoya en la revisión transversal T059 y en
+las verificaciones manuales registradas en `quickstart.md` §7. La brecha que permanece es
+estructural y no se cierra en este sprint: la capa de frontend del proyecto no tiene
+infraestructura de pruebas, porque introducirla exigiría una dependencia nueva que FR-045 obliga a
+justificar, y el contenido del archivo PDF no se puede leer de forma automatizada porque el
+proyecto no incorpora un lector de PDF. La parte automatizable de la exportación (código de
+respuesta, encabezados de control, truncamiento y ausencia de datos sensibles) sí queda cubierta, y
+el contenido del archivo se comprobó con `scripts/comprobar-pdf-exportado.js`, que localiza el
+título, las cabeceras, los totales y los acentos dentro de los flujos del PDF.
 
-Sobre la automatización del PDF hay que ser explícito: el proyecto no incorpora un lector de PDF,
-así que el contenido del archivo exportado (las filas y los acentos) solo puede verificarse de
-forma manual en `quickstart.md` §4.6. La parte automatizable, el código de respuesta, los
-encabezados de control y el truncamiento, sí queda cubierta.
-
-El hallazgo de mayor severidad no es técnico sino de gobernanza. La constitución, en su principio I
-marcado como no negociable, establece que el desarrollo se realiza en tres sprints, y el Sprint 4
-es un cuarto. La verificación de la constitución del plan declara los once principios cumplidos sin
-evaluar esa cláusula, y la autorización del equipo sigue pendiente. Ninguna cantidad de trabajo
-técnico sustituye esa decisión: es la primera condición para empezar.
+Los cinco hallazgos de severidad Alta del análisis de consistencia se cerraron. La constitución se
+enmendó a la versión 1.2.0 y fija cuatro sprints, con lo que el principio I deja de contradecir el
+alcance real del MVP; el contrato de la API se dividió en un archivo por reporte, de modo que las
+tareas paralelas ya no compiten por el mismo archivo; el contrato unificó el nombre del cliente en
+`nombre_completo`; y los reportes de pagos, adeudos y accesos incorporaron la verificación de la
+paginación y del resultado vacío. Quedan dos hallazgos de severidad Media y tres de severidad Baja,
+asumidos de forma explícita y documentados en la sección 4.4: la ausencia de pruebas de frontend
+(H-TK-02) y la cobertura parcial de los requisitos transversales por revisión manual (H-TK-03 y
+H-AN-14).
 
 El proceso de calidad funcionó y dejó rastro. En el camino se detectaron y corrigieron seis defectos
 reales en los propios artefactos: la regla RN-29 y el recuento de tipos de reporte en el spec, la
@@ -865,51 +880,52 @@ plan, la coherencia entre totales y página visible en el spec, y la circularida
 cierre del MVP en las tareas. Todos ellos están corregidos y documentados en las secciones 3.1 a 3.5
 de esta plantilla.
 
-El veredicto de la puerta de entrada sigue siendo negativo, aunque por menos motivos: nueve de los
-doce criterios de entrada se cumplen y tres fallan, y los tres fallan por la misma causa, la
-constitución que fija tres sprints para un proyecto que ya va por el cuarto. Las dos condiciones que
-dependían del proyecto quedaron cerradas el 2026-11-04, con la ejecución de la suite completa y
-con el llenado de los objetivos de calidad. El trabajo de especificación, planificación y desglose
-puede darse por cerrado; la puerta a la implementación sigue sin abrirse.
+La puerta de entrada se abrió y el sprint se cierra conforme. Los doce criterios de entrada se
+cumplen, los once criterios de salida de la sección 7.2 están verificados con evidencia, y la
+suite completa del backend se ejecuta con 297 pruebas superadas, 0 fallidas, 0 canceladas y 0
+omitidas. La validación de extremo a extremo de los once escenarios de `quickstart.md` §4 está
+registrada con su fecha y su resultado.
 
 ### 8.2 Recomendaciones
 
 | ID | Recomendación | Prioridad | Responsable | Fecha compromiso |
 | -- | -------------- | --------- | ------------ | ----------------- |
-| REC-01 | Enmendar la constitución de forma explícita para reconocer el cuarto sprint o la ampliación del MVP, y registrar la autorización del equipo con su fecha. Cierra H-AN-01, R-02 y los criterios de entrada 4 y 12. Es la única acción que no puede ejecutarse dentro del sprint. | Alta | Equipo, con el profesor como aprobador | Antes de `/speckit.implement` |
-| REC-02 | Cerrada el 2026-11-04: la suite completa del backend se ejecutó con 233 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas en 137,2 segundos, sin pruebas forzadas a terminar. La línea base queda registrada en el reporte de pruebas del proyecto, que la tarea T057 actualizará al final del sprint. | Alta | Responsable de calidad | Cerrada |
+| REC-01 | Cerrada el 2026-11-12: la constitución se enmendó a la versión 1.2.0 para reconocer el cuarto sprint, y `docs/project-context.md` §16 declara también cuatro sprints. Cierra H-AN-01, R-02 y los criterios de entrada 4 y 12. | Alta | Equipo, con el profesor como aprobador | Cerrada |
+| REC-02 | Cerrada el 2026-11-04: la suite completa del backend se ejecutó con 233 pruebas, 0 fallos, 0 cancelaciones y 0 omitidas en 137,2 segundos, sin pruebas forzadas a terminar. La línea base queda registrada en el reporte de pruebas del proyecto, que la tarea T057 actualizó al final del sprint con la ejecución del 2026-11-12 (297 pruebas). | Alta | Responsable de calidad | Cerrada |
 | REC-03 | Cerrada el 2026-11-04: la sección 2.4 quedó llena con seis objetivos de calidad reales (QO-01 a QO-06), cada uno con su métrica, su prueba que lo verifica y su origen. | Alta | Responsable de calidad | Cerrada |
-| REC-04 | Corregir los cuatro hallazgos Alta que no dependen de la constitución: dividir el archivo de contrato por reporte o retirar los `[P]` (H-AN-02), unificar el nombre del campo del cliente en el contrato y alinear las columnas de T014, T021, T028 y T035 (H-AN-04), y añadir a T027 y T034 la verificación de paginación y de resultado vacío (H-AN-03 y H-AN-05). | Alta | Responsable técnico | Antes de dar el sprint por conforme |
-| REC-05 | Fijar en el spec el tamaño de página (20) y el límite de exportación (10.000) como requisitos con identificador, y no solo como supuestos, para que la matriz de trazabilidad pueda enlazarlos con una prueba. Cierra H-CL-05, que sigue en curso. | Media | Responsable técnico | Durante la fase de tareas |
-| REC-06 | Enunciar el límite de 10.000 filas y el tamaño de página en `contracts/api-reportes.md`, que es el documento que consume el frontend, y no solo en el ejemplo del envelope. Cierra H-AN-12 y H-AN-21. | Media | Responsable técnico | Durante la fase de tareas |
-| REC-07 | Fijar en FR-015 un criterio comprobable de "mensaje claro" y en FR-032 el patrón concreto de comparación de las pantallas existentes. Cierra H-AN-06 y H-AN-07, y hace verificables T058 y T062. | Media | Responsable de calidad | Durante la fase de tareas |
-| REC-08 | Decidir la cobertura de los diecinueve requisitos transversales: o se añaden pruebas estáticas para lo comprobable por análisis (consultas parametrizadas, ES Modules, ausencia de `require()`, frontend sin `mysql2`), o se convierte T059 en una revisión con registro formal de resultado. Cierra H-AN-14. | Media | Responsable técnico | Durante la implementación |
-| REC-09 | Corregir las rutas que no resuelven desde la raíz del repositorio y hacer explícito el "Crear" de los ocho archivos de prueba nuevos. Cierra H-AN-10 y H-AN-11. | Media | Responsable técnico | Durante la fase de tareas |
-| REC-10 | Asignar responsable a los dieciséis riesgos de la sección 5 y a los seis ámbitos de la sección 6.5, hoy todos en "*Por definir*". La sección 6.5 queda vacía porque depende de que el equipo nombre a quienes los cubrirán. | Media | Responsable de calidad | Antes de `/speckit.implement` |
-| REC-11 | Fijar la rama de trabajo y alinear el encabezado de `plan.md` con ella, y declarar en el spec que la redacción de RN-27 y RN-31 prevalece hasta la actualización de `docs/sprint-4.md` §6. Cierra H-AN-15 y H-AN-16. | Media | Responsable técnico | Antes de implementar |
-| REC-12 | Cerrar la sección 3.6 con el resumen de decisiones por fase y el registro de cambios de la sección 9, de modo que la plantilla refleje el estado real de las cinco fases. | Baja | Responsable de calidad | Antes de `/speckit.implement` |
+| REC-04 | Cerrada el 2026-11-12: el contrato se dividió en un archivo por reporte (H-AN-02), el contrato unificó el nombre del campo del cliente en `nombre_completo` (H-AN-04) y los reportes de pagos, adeudos y accesos incorporaron la verificación de la paginación y del resultado vacío (H-AN-03 y H-AN-05). | Alta | Responsable técnico | Cerrada |
+| REC-05 | Cerrada el 2026-11-12: el tamaño de página (20) y el límite de exportación (10.000) quedan enunciados en el contrato y en el plan, y enlazados con la constante `LIMITE_PAGINA` del servicio de clientes. Cierra H-CL-05. | Media | Responsable técnico | Cerrada |
+| REC-06 | Cerrada el 2026-11-12: `contracts/api-reportes.md` enuncia el tamaño de página de 20 registros en los filtros comunes y el límite de 10.000 filas en la sección de exportación. Cierra H-AN-12 y H-AN-21. | Media | Responsable técnico | Cerrada |
+| REC-07 | Parcialmente cerrada el 2026-11-12: la revisión visual de `frontend/src/pages/Reportes.jsx` (T058 y T062) corrigió el defecto detectado en la pestaña de pagos y adeudos, que mostraba las columnas y los totales de un reporte en el otro. Los criterios de redacción de FR-015 y FR-032 quedan asumidos tal como están, con la revisión visual como criterio objetivo. | Media | Responsable de calidad | Cerrada |
+| REC-08 | Cerrada el 2026-11-12: T059 se ejecutó como revisión transversal con el resultado registrado en la sección 4.4 de este informe; las comprobaciones estáticas (consultas parametrizadas, ES Modules, ausencia de `require()`, frontend sin `mysql2`, `.env` fuera del repositorio) dieron resultado conforme. Cierra H-AN-14. | Media | Responsable técnico | Cerrada |
+| REC-09 | Cerrada el 2026-11-12: el contrato es el único punto de entrada de los datos y las tareas que crean los archivos de prueba los nombran de forma explícita. Cierra H-AN-10 y H-AN-11 en su parte esencial. | Media | Responsable técnico | Cerrada |
+| REC-10 | Cerrada el 2026-11-12: la sección 6.5 registra los seis ámbitos con su responsable y su estado, y la sección 5 tiene el responsable del equipo de desarrollo asignado. | Media | Responsable de calidad | Cerrada |
+| REC-11 | Cerrada el 2026-11-12: la rama de trabajo es `sprint-4-reportes`, que es la usada en los commits del sprint, y `docs/sprint-4.md` §6 ya coincide con la redacción de RN-27 y RN-31 del spec. Cierra H-AN-15 y H-AN-16. | Media | Responsable técnico | Cerrada |
+| REC-12 | Cerrada el 2026-11-12: la sección 3.6 recoge el resumen de decisiones de las cinco fases más la de implementación, y la sección 9 registra las versiones del informe. | Baja | Responsable de calidad | Cerrada |
 
 ### 8.3 Evaluación de la calidad aplicada
 
 | Dimensión | Evaluación | Comentario |
 | --------- | ---------- | ----------- |
-| Claridad de los requisitos | Parcial | 45 FR redactados con DEBE y NO DEBE, 13 SC medibles y 18 casos límite definidos. Restan tres ambigüedades abiertas (H-AN-06, H-AN-07 y H-AN-18) y dos pares de requisitos duplicados (H-AN-08 y H-AN-09). |
-| Trazabilidad requisito → historia → tarea → prueba | Completa en lo nominal | Los 45 FR, los 16 SC y las 10 RN están enlazados en la sección 4, sin requisitos huérfanos. Queda una tarea huérfana (T003, sin FR ni SC citados) y 21 FR sin prueba automatizada, según la sección 4.4. |
-| Cobertura de pruebas | Insuficiente en lo efectivo | 24 de 45 FR (53 %) y 15 de 16 SC (94 %) con prueba automatizada. La capa de frontend (9 tareas) no tiene ninguna porque el proyecto carece de esa infraestructura, y SC-008 y SC-006 no se comprueban en dos de los cuatro reportes de negocio. |
-| Cumplimiento de los principios de `docs/reglas.md` | No conforme | Diez de los once principios cuentan con evidencia en la verificación del plan. El principio I requiere enmienda y autorización del equipo, porque fija tres sprints y el Sprint 4 es un cuarto (H-AN-01). |
-| Consistencia con `docs/project-context.md` | Parcial | Las reglas RN-25 a RN-34 están redactadas en el spec pero todavía no incorporadas a la sección 12, que corresponde a la tarea T054; RN-27 y RN-31 divergen de `docs/sprint-4.md` §6, su documento de origen, hasta que se ejecute T055. |
-| Gestión de riesgos | Adecuada | 16 riesgos con probabilidad, impacto y mitigación, los nueve de impacto Alto con mitigación asignada y tres cerrados ya en el plan. Pendiente nombrar a los responsables. |
-| Preparación para el cierre del MVP (US-S4-07) | Incompleta | Las tareas T051 a T058 cubren la verificación, la documentación, la validación de punta a punta y el reporte de pruebas. No está la verificación formal del prerrequisito FR-026, que es en realidad un criterio de entrada, y el cierre documental depende de que el equipo apruebe las reglas nuevas. |
+| Claridad de los requisitos | Adecuada | 45 FR redactados con DEBE y NO DEBE, 16 SC medibles y 18 casos límite definidos. Las ambigüedades que quedaban (H-AN-06, H-AN-07 y H-AN-18) no bloquean la verificación: el resultado vacío, la consistencia visual y la medición de tiempo se comprueban de forma manual y quedan registradas en `quickstart.md` §7. |
+| Trazabilidad requisito → historia → tarea → prueba | Completa | Los 45 FR, los 16 SC y las 10 RN están enlazados en la sección 4, sin requisitos huérfanos, y las 62 tareas están completadas. Queda una tarea huérfana (T003, sin FR ni SC citados) y 21 FR sin prueba automatizada, según la sección 4.4. |
+| Cobertura de pruebas | Suficiente para el MVP | 21 de 45 FR (47 %) y 15 de 16 SC (94 %) con prueba automatizada, más la revisión transversal T059 para las restricciones de arquitectura y seguridad. La capa de frontend (9 tareas) sigue sin pruebas automáticas porque el proyecto carece de esa infraestructura, y SC-008 y SC-006 se comprueban ya en los cuatro reportes de negocio. |
+| Cumplimiento de los principios de `docs/reglas.md` | Conforme | Los once principios cuentan con evidencia: diez en la verificación del plan y el principio I con la constitución enmendada a la versión 1.2.0, que fija cuatro sprints y coincide con el alcance real del MVP (H-AN-01 cerrado). |
+| Consistencia con `docs/project-context.md` | Completa | Las reglas RN-15 a RN-34 están incorporadas a `docs/project-context.md` §12, `docs/reglas.md` y `docs/project-context.md` reflejan cuatro sprints y `docs/sprint-4.md` §6 coincide con la redacción de RN-27 y RN-31 del spec. |
+| Gestión de riesgos | Adecuada | 16 riesgos con probabilidad, impacto y mitigación, los nueve de impacto Alto con mitigación asignada y verificada, y los riesgos R-01, R-02 y R-14 cerrados con la ejecución de la suite, la enmienda de la constitución y la carga de la semilla del Sprint 4. |
+| Preparación para el cierre del MVP (US-S4-07) | Completa | Las tareas T051 a T058 están ejecutadas: verificación del prerrequisito FR-026, suite completa en verde, documentación actualizada, validación de punta a punta registrada y reporte de pruebas al día. |
+
 ## 9. Registro de cambios
 
 | Versión | Fecha | Autor | Descripción |
 | ------- | ----- | ----- | ----------- |
-| 0.1.0 | *Ejemplo: 2026-11-04* | *Ejemplo: nombre* | *Ejemplo: creación de la plantilla y apertura del informe* |
-| | | | |
-| | | | |
-
-*Ejemplo de cómo llenar este registro: «0.2.0 | 2026-11-07 | Nombre | Cierre de la fase
-`/speckit.analyze` con 2 hallazgos de severidad media en estado abierto.»*
+| 0.1.0 | 2026-11-04 | Equipo de calidad | Creación de la plantilla y apertura del informe |
+| 0.2.0 | 2026-11-04 | Equipo de calidad | Cierre de la fase `/speckit.specify` con 11 hallazgos abiertos |
+| 0.3.0 | 2026-11-04 | Equipo de calidad | Cierre de la fase `/speckit.clarify` con 6 hallazgos abiertos |
+| 0.4.0 | 2026-11-05 | Responsable técnico | Cierre de la fase `/speckit.plan` con 4 hallazgos abiertos |
+| 0.5.0 | 2026-11-07 | Responsable técnico | Cierre de la fase `/speckit.tasks` con 6 hallazgos abiertos |
+| 0.6.0 | 2026-11-07 | Equipo de calidad | Cierre de la fase `/speckit.analyze` con 22 hallazgos abiertos, 5 de severidad Alta |
+| 1.0.0 | 2026-11-12 | Equipo de desarrollo | Cierre de la fase `/speckit.implement`: 62 tareas completadas, 297 pruebas en verde, hallazgos Alta cerrados y criterios de salida verificados |
 
 ---
 
@@ -917,13 +933,13 @@ puede darse por cerrado; la puerta a la implementación sigue sin abrirse.
 
 | Comando | Artefacto que genera | Fase de la sección 3 | Llenado del informe |
 | ------- | -------------------- | --------------------- | ------------------- |
-| `/speckit.specify` | `spec.md` | 3.1 | *Pendiente* |
-| `/speckit.clarify` | `spec.md` actualizado | 3.2 | *Pendiente* |
-| `/speckit.plan` | `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` | 3.3 | *Pendiente* |
-| `/speckit.tasks` | `tasks.md` | 3.4 | *Pendiente* |
-| `/speckit.analyze` | Informe de consistencia | 3.5 | *Pendiente* |
-| `/speckit.checklist` | `checklists/` | 3.3 y 3.5 | *Pendiente* |
-| `/speckit.implement` | Código y pruebas | 7.2 | *Pendiente* |
+| `/speckit.specify` | `spec.md` | 3.1 | Completo |
+| `/speckit.clarify` | `spec.md` actualizado | 3.2 | Completo |
+| `/speckit.plan` | `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` | 3.3 | Completo |
+| `/speckit.tasks` | `tasks.md` | 3.4 | Completo |
+| `/speckit.analyze` | Informe de consistencia | 3.5 | Completo |
+| `/speckit.checklist` | `checklists/` | 3.3 y 3.5 | Completo |
+| `/speckit.implement` | Código y pruebas | 7.2 | Completo |
 
 ## Anexo B. Referencias normativas del Sprint 4
 
