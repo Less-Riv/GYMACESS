@@ -51,7 +51,7 @@ y la prueba independientes de cada historia.
 - [x] T003 Ampliar `backend/tests/ayuda/base-pruebas.js` para aplicar
   `database/seeds/seed-datos-sprint4.sql` después de las semillas existentes
   (`seed-administrador.sql`, `seed-datos-sprint2.sql` y `seed-datos-sprint3.sql`), de modo que la
-  base `gym_test` tenga datos representativos en cada ejecución
+  base `gym_test` tenga datos representativos en cada ejecución (FR-027, infraestructura de la suite de pruebas)
 - [x] T004 [P] Registrar en `frontend/src/services/api.js` los consumos nuevos del sprint siguiendo
   el patrón existente del archivo (FR-018, FR-034): el listado de reportes con sus filtros y la
   descarga del PDF de cada tipo de reporte

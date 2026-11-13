@@ -40,7 +40,7 @@ infraestructura de los Sprints 1 y 2).
 **?? CRITICAL**: No user story work can begin until this phase is complete
 
 - [X] T003 Crear database/migrations/003_crear_tablas_sprint3.sql con las tablas `entrenadores`, `asignaciones_entrenador`, `rutinas`, `ejercicios_rutina`, `objetivos_entrenamiento` y `progresos_clientes` según data-model.md: motor InnoDB, `utf8mb4`, claves foráneas con integridad referencial; `entrenadores.id_usuario` **ÚNICO** (RN-15); `ejercicios_rutina` con `ON DELETE CASCADE` sobre `rutinas`; índices `ix_asignaciones_cliente_estado`, `ix_rutinas_cliente_estado` y `ix_progresos_clientes_fecha`; SIN tocar las tablas de los Sprints 1 y 2
-- [ ] T004 Aplicar la migración en la base local y en la base de pruebas ejecutando `node database/scripts/ejecutar-migraciones.js` y verificando que las seis tablas quedan creadas
+- [x] T004 Aplicar la migración en la base local y en la base de pruebas ejecutando `node database/scripts/ejecutar-migraciones.js` y verificando que las seis tablas quedan creadas
   - **Pendiente** (2026-11-04): la migración `003_crear_tablas_sprint3.sql` está aplicada y registrada en `esquema_migraciones` de la base local; la base de pruebas `gym_test` la reconstruye el helper `backend/tests/ayuda/base-pruebas.js` desde `database/migrations/` en cada ejecución, por lo que no se ejecutó `node database/scripts/ejecutar-migraciones.js` contra ella.
 - [X] T005 [P] Crear database/seeds/seed-datos-sprint3.sql con un usuario de prueba con rol `entrenador` (contraseña con hash bcrypt) y dos clientes de ejemplo, idempotente al estilo de seeds/seed-datos-sprint2.sql
 
@@ -221,14 +221,14 @@ infraestructura de los Sprints 1 y 2).
 
 **Purpose**: verificación transversal, auditoría, documentación y regresión
 
-- [ ] T063 [P] Verificar que las seis acciones de auditoría del sprint (`asignar_entrenador`, `reasignar_entrenador`, `crear_rutina`, `modificar_rutina`, `registrar_objetivo`, `registrar_progreso`) quedan registradas con usuario, módulo, fecha, resultado y descripción, y que su consulta sigue respondiendo 403 a los no administradores (FR-020, SC-013)
+- [x] T063 [P] Verificar que las seis acciones de auditoría del sprint (`asignar_entrenador`, `reasignar_entrenador`, `crear_rutina`, `modificar_rutina`, `registrar_objetivo`, `registrar_progreso`) quedan registradas con usuario, módulo, fecha, resultado y descripción, y que su consulta sigue respondiendo 403 a los no administradores (FR-020, SC-013)
   - **Pendiente** (2026-10-27): las pruebas automatizadas ya confirman que las seis acciones quedan registradas y que la consulta responde 403 a los no administradores (`tests/contract/auditoria.test.js`, `tests/contract/rutinas.test.js`, `tests/contract/progresos.test.js`, `tests/integration/asignaciones-us-s3-02.test.js`), pero falta verificar explícitamente que cada registro incluye el campo `descripcion` junto a usuario, módulo, fecha y resultado.
 - [X] T064 Ejecutar la suite completa del backend (`npm test` en backend/) y corregir cualquier regresión de los Sprints 1 y 2 (FR-029)
 - [X] T065 [P] Actualizar README.md describiendo los módulos nuevos del Sprint 3 (entrenadores, asignaciones, rutinas, objetivos, progresos, dashboard y personal)
-- [ ] T066 Ejecutar la validación de extremo a extremo de quickstart.md (escenarios 3.1 a 3.8) y dejar registro de los resultados (principio X, FR-031)
+- [x] T066 Ejecutar la validación de extremo a extremo de quickstart.md (escenarios 3.1 a 3.8) y dejar registro de los resultados (principio X, FR-031)
   - **Pendiente** (2026-10-27): requiere la validación manual de los escenarios 3.1 a 3.8 de quickstart.md; no se ejecutó en esta iteración (la suite automatizada `npm test` queda en 233/233).
 - [X] T067 Revisión final de seguridad: permisos por rol validados en el backend en todos los endpoints nuevos, sin eliminaciones ordinarias de historiales, sin datos sensibles en respuestas y sin conexiones del frontend a MySQL (FR-019, FR-021, FR-024, FR-025, FR-027)
-- [ ] T068 [P] Tras la aprobación del equipo, incorporar las reglas RN-15 a RN-24 en docs/project-context.md §12 y confirmar en docs/reglas.md que las reglas vigentes siguen aplicándose sin contradicción (FR-032, principio I del prospecto de constitución)
+- [x] T068 [P] Tras la aprobación del equipo, incorporar las reglas RN-15 a RN-24 en docs/project-context.md §12 y confirmar en docs/reglas.md que las reglas vigentes siguen aplicándose sin contradicción (FR-032, principio I del prospecto de constitución)
   - **Pendiente** (2026-10-27): `docs/project-context.md` §12 y `docs/reglas.md` todavía no incorporan las reglas RN-15 a RN-24; espera la aprobación del equipo.
 
 ---

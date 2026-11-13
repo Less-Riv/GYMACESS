@@ -168,3 +168,25 @@ completo").
 | SC-005 | V6 |
 | SC-006 | V8 |
 | SC-007 | V9 |
+
+## Registro de resultados
+
+*Validación ejecutada el 2026-11-13 contra el backend local con la base de desarrollo. Los
+escenarios V1 a V9 se ejecutaron con `node scripts/validar-sprint-1-extremo-a-extremo.js`, que
+recorre 40 comprobaciones sobre la API REST. El escenario V8 se verificó comprobando que las tres
+migraciones están aplicadas y registradas en `esquema_migraciones`; la reconstrucción completa de la
+base se ejecuta con `database/scripts/crear-base-de-datos.js` y
+`database/scripts/ejecutar-migraciones.js`.*
+
+| Escenario | Resultado | Observaciones | Fecha |
+| --------- | --------- | ------------- | ----- |
+| V1 Inicio de sesión | Correcto | El administrador inicia sesión y recibe token (200); la contraseña incorrecta responde 401 y el correo inexistente devuelve el mismo mensaje genérico; los cuatro roles inician sesión | 2026-11-13 |
+| V2 Registro de clientes | Correcto | El recepcionista registra el cliente (201) y aparece en el detalle; el correo inválido y el alta sin apellido responden 400; el correo duplicado responde 409; el entrenador recibe 403 | 2026-11-13 |
+| V3 Registro de usuarios y rol | Correcto | Alta de usuarios por el administrador (201); el correo duplicado responde 409; el cambio de rol responde 200 y el nuevo rol surte efecto en la petición siguiente; el recepcionista, el entrenador y el cliente reciben 403 al registrar usuarios | 2026-11-13 |
+| V4 Consulta de clientes por rol | Correcto | El administrador y el recepcionista listan clientes; el entrenador los ve sin correo ni datos financieros (`nombre`, `apellido`, `telefono`, `estado`); el cliente recibe 403; el listado pagina de 20 en 20 con el total de páginas correcto | 2026-11-13 |
+| V5 Modificación de clientes | Correcto | El recepcionista modifica el teléfono y el cambio queda persistido; un correo inválido responde 400 y conserva los datos originales; el entrenador y el cliente reciben 403 | 2026-11-13 |
+| V6 Consulta de información propia | Correcto | El cliente consulta su ficha (200) sin datos de terceros; el acceso a la ficha de otro cliente responde 403; el cliente no puede modificar su información | 2026-11-13 |
+| V7 Sesión, seguridad y casos límite | Correcto | El token manipulado y la petición sin token responden 401; el usuario desactivado pierde el acceso en su siguiente petición; el intento de inyección SQL no altera la consulta; `.env` no está versionado y el ejemplo no lleva los secretos reales | 2026-11-13 |
+| V8 Reconstrucción de la base | Correcto | Las tres migraciones están aplicadas y registradas en `esquema_migraciones` | 2026-11-13 |
+| V9 Flujo completo del sprint | Correcto | El recorrido de inicio de sesión, alta y consulta de clientes funciona sin errores | 2026-11-13 |
+| Suite completa del backend | Correcto | 297 pruebas superadas, 0 fallidas, 0 canceladas y 0 omitidas | 2026-11-13 |

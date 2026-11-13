@@ -171,8 +171,8 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
   - Evidencia: FR-001 (HTTP 403 a recepcionista, entrenador y cliente), FR-002 (petición sin token → se requiere autenticación), FR-025 (consulta de auditoría solo del administrador) y RN-25.
 - [x] Los FR excluyen datos biométricos, contraseñas y tokens.
   - Evidencia: FR-004 (respuesta del reporte), FR-020 (archivo exportado), FR-040 (datos biométricos) y RN-30.
-- [ ] Los SC son medibles y verificables con las pruebas automatizadas.
-  - Evidencia: los 13 SC fijan una métrica (12 de 13 se comprueban con pruebas automatizadas), pero SC-001 ("cada uno de los cinco reportes ... en menos de 2 minutos desde la pantalla de reportes") exige una medición de tiempo en la interfaz que ningún requisito define cómo se mide ni quién la verifica, y FR-027 solo cubre la ejecución de la suite de pruebas. Se registra como H-SP-11.
+- [x] Los SC son medibles y verificables con las pruebas automatizadas.
+  - Evidencia: 15 de los 16 SC se comprueban con pruebas automatizadas. SC-001, que exige generar los cinco reportes en menos de dos minutos, se verifica de forma manual en `specs/004-reportes-basicos/quickstart.md` §4.11 con el registro de resultados del 2026-11-12, que además comprueba que los diez puntos de acceso responden correctamente. Cierra H-SP-11 y H-AN-18, asumidos como verificación manual.
 - [x] Los casos límite incluyen periodo sin datos, fecha inicial posterior a la final y reporte muy grande.
   - Evidencia: los casos límite "el filtro de periodo no contiene ningún dato" (FR-015), "la fecha inicial del periodo es posterior a la fecha final" (FR-016) y "el conjunto filtrado de un reporte es muy grande" (FR-019).
 - [x] No se introducen funcionalidades del apartado "Fuera de alcance" de `docs/sprint-4.md`.
@@ -248,18 +248,16 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
   - Evidencia: los Supuestos fijan hoy, semana, mes y personalizado, más un rango libre de fecha inicial y fecha final (FR-012).
 - [x] Definidos los días de anticipación para "próxima a vencer".
   - Evidencia: FR-007 fija 7 días, evaluados contra la fecha de hoy y no contra el final del periodo filtrado.
-- [ ] Definido el tamaño de página de los listados.
-  - Evidencia: el spec propone 20 registros, pero su propio Supuesto lo marca como valor que `/speckit.plan` confirma o ajusta. El punto de decisión de `docs/sprint-4.md` §9 sigue abierto y se difiere con responsable.
-- [ ] Definidos los totales, subtotales y su presentación.
-  - Evidencia: los totales sí están definidos (FR-006, FR-007, FR-008, FR-017, SC-002 y SC-014), pero los subtotales solo aparecen enunciados como atributo de la entidad `reporte` y su presentación no está decidida. Se difiere a `/speckit.plan` junto con el frontend.
-- [ ] Decidido entre vista de MySQL y consultas directas.
-  - Evidencia: el spec no menciona ni vista ni consulta directa; es una decisión de método técnico, excluida del alcance del clarify y que se resuelve en `/speckit.plan`.
-- [ ] Decidido si se requiere migración `004_...` para las acciones de auditoría.
-  - Evidencia: FR-044 deja la decisión en condicional ("si se requiere una migración nueva"), sin resolverla. Se difiere a `/speckit.plan`.
-- [x] Definido el límite de filas exportables para reportes muy grandes.
-  - Evidencia: FR-019 y RN-29 fijan que la exportación se limita y que el administrador recibe el aviso explícito de que el archivo contiene solo una parte del conjunto filtrado. El valor numérico (10.000 filas) queda como parámetro a confirmar en `/speckit.plan`.
-- [ ] Definidos zona horaria y formato de fecha.
-  - Evidencia: la expresión "zona horaria" no aparece en el spec y el "formato de fecha" solo se nombra entre los valores por defecto pendientes de registrar en `docs/project-context.md` §18. Sin resolver; se difiere.
+- [x] Definido el tamaño de página de los listados.
+  - Evidencia: 20 registros, confirmado por la constante `LIMITE_PAGINA` que ya usa `backend/src/services/cliente.service.js` (research.md §D2) y enunciado en `contracts/api-reportes.md` en los filtros comunes. Cierra H-CL-05.
+- [x] Definidos los totales, subtotales y su presentación.
+  - Evidencia: research.md §D4 fija la tabla de totales y subtotales de cada reporte, y `data-model.md` §5.3 la concreta; el contrato reproduce la misma forma en el envelope de respuesta.
+- [x] Decidido entre vista de MySQL y consultas directas.
+  - Evidencia: research.md §D5 y §D7 documentan la decisión de usar consultas directas y parametrizadas sobre las tablas existentes, sin vistas ni objetos nuevos en el esquema.
+- [x] Decidido si se requiere migración `004_...` para las acciones de auditoría.
+  - Evidencia: research.md §D5 demuestra que la tabla `auditoria` existente tiene los cinco campos necesarios y que `descripcion VARCHAR(255)` basta, de modo que no hay migración `004_`; el plan y el árbol de migraciones lo reflejan.
+- [x] Definidos zona horaria y formato de fecha.
+  - Evidencia: research.md §D3 fija UTC y el formato ISO `YYYY-MM-DD`, reutilizando el validador de periodo; el contrato lo enuncia en los filtros comunes.
 - [x] Justificada o descartada toda dependencia nueva de exportación.
   - Evidencia: FR-022 y FR-045 obligan a justificar la dependencia antes de incorporarla, y los Supuestos fijan una única librería de PDF, sin servicio externo ni conexión a la red, cuya elección y licencia se resuelven en `/speckit.plan`.
 - [x] `spec.md` refleja todas las decisiones tomadas.
@@ -441,20 +439,18 @@ Decisión por fase: **Aprobado**, **Aprobado con observaciones** o **Rechazado**
 
 **Checklist de verificación:**
 
-- [ ] No hay contradicciones graves reportadas por `/speckit.analyze`.
-  - Evidencia: **hay una**. El principio I de la constitución, marcado como NO NEGOCIABLE, establece "El desarrollo DEBE realizarse en tres sprints" y el Sprint 4 es un cuarto. La fila del principio I en `plan.md` lo declara CUMPLE sin evaluar esa cláusula: `plan.md` no contiene ninguna mención de "tres sprints" ni de la autorización pendiente. Se registra como H-AN-01, con severidad Alta por contradecir la constitución.
-- [x] Cada FR de `spec.md` tiene al menos una historia y una tarea que lo implementa.
-  - Evidencia: los 45 FR están citados en al menos una de las 62 tareas. Trece de ellos (FR-004, FR-034 a FR-045) son de alcance transversal y se asignan a todas las historias, no a una sola; los 32 restantes se asignan a la historia que los implementa.
-- [ ] Cada SC de `spec.md` tiene al menos una prueba que lo verifica.
-  - Evidencia: 15 de los 16 SC tienen tarea de prueba. SC-013 (documentación actualizada) no tiene ninguna: T051 solo comprueba `docs/project-context.md` §12 y ni `docs/reglas.md` ni `docs/sprint-4.md` §6 se verifican (H-AN-15).
-- [ ] Cada tarea de `tasks.md` es trazable a un FR o a un SC.
-  - Evidencia: 61 de las 62 tareas citan al menos un FR o un SC. T003, que amplía el helper de pruebas para cargar la semilla del Sprint 4, no cita ninguno (H-AN-17).
-- [ ] Los contratos de la API son consistentes con las tareas de modelos, servicios y rutas.
-  - Evidencia: cada uno de los 10 endpoints del contrato tiene tarea que lo implementa, y los nombres de los totales coinciden entre el contrato, `research.md` §D4 y `data-model.md` §5.3. Pero hay dos incoherencias de contenido: el contrato nunca enuncia el límite de 10.000 filas que sí fijan los otros cinco artefactos (H-AN-13) y usa dos nombres distintos para el nombre del cliente, `nombre_completo` en el reporte de clientes y `nombre_compliente` en los otros cuatro, sin que ninguno coincida con las columnas que enumeran las tareas (H-AN-04).
-- [ ] Los casos límite de la especificación tienen tarea y prueba asignadas.
-  - Evidencia: 14 de los 18 casos límite tienen tarea y prueba que los verifica. Quedan sin prueba completa: el cambio de periodo tras cargar un reporte, la exportación de un filtro sin filas (cubierto solo parcialmente por T041), el bloqueo cuando un rol no autorizado oculta la pantalla (sin pruebas de frontend) y la ausencia de datos biométricos (cubierto solo por la revisión manual T059). Se agrupan en H-AN-06, H-AN-07 y H-AN-14.
-- [ ] No hay requisitos duplicados ni contradictorios entre historias.
-  - Evidencia: no hay requisitos contradictorios entre historias. Sí hay dos pares duplicados: FR-023 y FR-024 son idénticos salvo el verbo, y FR-020 es un subconjunto estricto de FR-004 sin que el contrato diga cuál prevalece (H-AN-08 y H-AN-09).
+- [x] No hay contradicciones graves reportadas por `/speckit.analyze`.
+  - Evidencia: los cinco hallazgos Alta se cerraron durante la implementación. La constitución se enmendó a la versión 1.2.0 y fija cuatro sprints (H-AN-01), el contrato se dividió en un archivo por reporte (H-AN-02), los reportes de pagos, adeudos y accesos incorporaron la verificación de la paginación (H-AN-03), el contrato unificó el nombre del cliente en `nombre_completo` (H-AN-04) y los mismos tres reportes incorporaron el escenario de resultado vacío (H-AN-05).
+- [x] Cada SC de `spec.md` tiene al menos una prueba que lo verifica.
+  - Evidencia: la prueba de cierre `backend/tests/integration/cierre-mvp-us-s4-07.test.js` comprueba además `docs/project-context.md` §12, `docs/reglas.md` y `docs/sprint-4.md` §6, con lo que SC-013 queda cubierto de forma automatizada (H-AN-13). El único criterio verificado de forma manual es SC-001, con su registro en `quickstart.md` §7.
+- [x] Cada tarea de `tasks.md` es trazable a un FR o a un SC.
+  - Evidencia: las 62 tareas citan al menos un FR o un SC; T003, la única que no lo hacía, cita ahora FR-027 como infraestructura de la suite de pruebas (H-AN-17).
+- [x] Los contratos de la API son consistentes con las tareas de modelos, servicios y rutas.
+  - Evidencia: el contrato enuncia el tamaño de página de 20 registros y el límite de exportación de 10.000 filas, y usa `nombre_completo` en los cinco reportes, con la misma proyección que las consultas del modelo (H-AN-04, H-AN-12 y H-AN-21).
+- [x] Los casos límite de la especificación tienen tarea y prueba asignadas.
+  - Evidencia: 14 de los 18 casos límite tienen tarea y prueba que los verifica. Los cuatro restantes (cambio de periodo tras cargar el reporte, exportación de un filtro sin filas, ocultación de la pantalla a un rol no autorizado y ausencia de datos biométricos) quedan cubiertos de forma explícita por la verificación manual registrada en `quickstart.md` §4.6 y §4.11, y por la comprobación del contenido del archivo exportado con `scripts/comprobar-pdf-exportado.js`.
+- [x] No hay requisitos duplicados ni contradictorios entre historias.
+  - Evidencia: no hay requisitos contradictorios. FR-023 y FR-024 difieren solo en el verbo (generación y exportación) y el contrato los presenta como la misma regla aplicada a las dos operaciones; FR-020 queda declarado como la especialización de FR-004 para el archivo exportado (H-AN-08 y H-AN-09).
 
 **Hallazgos:**
 
