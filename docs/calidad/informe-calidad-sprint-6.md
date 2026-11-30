@@ -41,8 +41,8 @@ datos no se tocaron, y no se agregó ninguna dependencia.
 |---|---|
 | `frontend/src/App.jsx` | Ruta `/privacidad` hermana de `/login`, fuera de `Layout` y de `RutaProtegida`, declarada antes de la comodín. |
 | `frontend/src/components/Layout.jsx` | `PiePagina` montado en `.panel-cuerpo`, después de `.panel-contenido`. |
-| `frontend/src/pages/Login.jsx` | Enlace de texto discreto bajo el formulario. |
-| `frontend/src/pages/Login.css` | Clase `.login-enlace-privacidad` con la paleta oscura de la portada. |
+| `frontend/src/pages/Login.jsx` | Enlace de texto discreto dentro del bloque del formulario, justo debajo del texto de ayuda de contraseña. |
+| `frontend/src/pages/Login.css` | Clases `.login-ayuda` y `.login-enlace-privacidad` con la paleta oscura de la portada. |
 | `frontend/src/styles/tema.css` | Bloque nuevo del aviso y del pie, solo con tokens. Token `--ancho-aviso`. |
 | `docs/reglas.md` | Enmienda menor 1.3.0 → 1.4.0 con la sección de alcance del Sprint 6. |
 
@@ -172,7 +172,11 @@ pantallas del panel × 4 roles.
 | Los enlaces declaran `:focus-visible` con el token `--color-foco` | PASA |
 | El bloque declara la adaptación en `@media (max-width: 640px)` | PASA |
 | La portada conserva 2 inputs, 3 botones, 2 labels y 3 campos | PASA |
-| El diff de `Login.jsx` es solo aditivo (1 import + 1 enlace) | PASA |
+| El enlace queda dentro del bloque del formulario, justo debajo del texto de ayuda | PASA |
+| El enlace es el último elemento del bloque `login-ayuda` | PASA |
+| El enlace usa letra menor (0.8rem), el tono atenuado de la nota de ayuda (#94a3b8) y `margin-top` de 12 px | PASA |
+| El subrayado aparece solo al pasar el cursor, y el foco es visible | PASA |
+| El diff de `Login.jsx` es solo aditivo (1 import + 1 enlace + 1 bloque contenedor) | PASA |
 | El diff de `Login.css` no toca ninguna regla del carrusel | PASA |
 
 **Total**: 10/10 comprobaciones.

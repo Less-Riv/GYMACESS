@@ -169,13 +169,14 @@ comprobar que su diseño y sus animaciones no cambiaron.
       del pie a 360 px, 768 px y 1280 px, sin desplazamiento horizontal de la página ni solapamientos
       (FR-026, FR-027).
 - [X] T021 [US3] Agregar en `frontend/src/pages/Login.jsx` el enlace de texto discreto
-      "Aviso de privacidad" justo debajo del `<form>` de acceso, dentro de `.login-formulario`,
-      sin agregar, quitar ni reordenar campos, botones, textos o elementos del formulario
-      (FR-028, research D5).
-- [X] T022 [P] [US3] Declarar en `frontend/src/pages/Login.css` la clase
+      "Aviso de privacidad" dentro del bloque del formulario, como último elemento del bloque
+      `login-ayuda` y justo debajo del texto de ayuda de contraseña, sin agregar, quitar ni
+      reordenar campos, botones, textos o elementos del formulario (FR-028, research D5).
+- [X] T022 [P] [US3] Declarar en `frontend/src/pages/Login.css` las clases `login-ayuda` y
       `login-enlace-privacidad` para el enlace de la portada, usando la paleta oscura propia de la
-      portada y no los tokens del tema claro del panel, de modo que no se altere el diseño ni el
-      contraste de la portada (FR-029, research D6).
+      portada y no los tokens del tema claro del panel, con letra menor, el mismo tono atenuado
+      del texto de ayuda, `margin-top` de 12 px, subrayado solo al pasar el cursor y foco visible,
+      de modo que no se altere el diseño ni el contraste de la portada (FR-029, research D6).
 - [X] T023 [US3] Verificar que la portada conserva su diseño, su contenido, la posición de sus
       elementos y las animaciones del carrusel, y que la única diferencia respecto al estado
       "antes" es el enlace agregado (FR-029, SC-015).

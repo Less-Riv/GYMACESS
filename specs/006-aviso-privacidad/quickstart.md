@@ -76,8 +76,10 @@ para todos los roles, y no altera el contenido ni las funciones de ninguna panta
 
 ## 6. Verificación de la portada
 
-1. Abrir `/login` sin sesión: debajo del formulario debe aparecer el enlace de texto discreto
-   "Aviso de privacidad".
+1. Abrir `/login` sin sesión: dentro del bloque del formulario, justo debajo del texto "¿Olvidaste
+   tu contraseña? Pide a recepción que la restablezca.", debe aparecer el enlace de texto discreto
+   "Aviso de privacidad", con letra menor, tono atenuado, 12 px de margen respecto al texto
+   anterior, subrayado solo al pasar el cursor y foco visible al tabular.
 2. Hacer clic en él: debe abrirse `/privacidad`.
 3. Comparar la portada antes y después: el diseño, la posición de los campos, el botón, el
    carrusel del panel de marca y sus animaciones deben ser idénticos. La única diferencia debe
