@@ -186,3 +186,29 @@ Cada decisión registra la opción elegida, su fundamento y las alternativas des
 - **Fundamento**: convención del proyecto (AGENTS.md) y legibilidad para el equipo del curso.
 - **Alternativas descartadas**:
   - *Clases en inglés*: mezcla con el resto del proyecto y con la documentación en español.
+
+## D16. Color de la barra lateral del panel
+
+- **Decisión**: la barra lateral usa el rojo de la marca con degradado vertical de `#c62828`
+  (arriba) a `#8e1b1b` (abajo). Los valores viven en tokens del tema
+  (`--color-lateral-inicio`, `--color-lateral-fin`, `--color-lateral-texto`,
+  `--color-lateral-texto-tenue`, `--color-lateral-hover`, `--color-lateral-activo-fondo`,
+  `--color-lateral-activo-texto`, `--color-lateral-foco`), nunca como colores sueltos en el
+  componente. El enlace activo se muestra con fondo blanco y texto e icono en `#c62828`; el
+  hover usa `rgba(255, 255, 255, 0.12)`; el foco de teclado es un contorno blanco.
+- **Fundamento**: la imagen de referencia usa barra lateral en color de marca con el elemento
+  activo en blanco. El degradado da profundidad sin romper el estilo sobrio del panel.
+- **Contraste (medido sobre el degradado)**: enlaces con `rgba(255,255,255,0.88)` alcanzan 4.64:1
+  en la parte superior y 7.30:1 en la inferior; el hover con texto blanco puro alcanza 4.72:1;
+  el elemento activo (`#c62828` sobre blanco) y el logo alcanzan 5.62:1. Todos cumplen el nivel
+  AA.
+- **Desviación documentada**: los títulos de sección se implementaron con rosa claro `#ffe0e0`
+  (4.54:1) en lugar de `rgba(255,255,255,0.65)`, que medía 3.14:1 sobre la parte superior del
+  degradado y por tanto no cumplía AA para texto pequeño. Con `#ffe0e0` se conserva la intención
+  visual de un título apagado y rosado dentro de una barra roja.
+- **Alternativas descartadas**:
+  - *Barra lateral blanca con acento rojo*: era el diseño inicial, pero la referencia pide la
+    barra en color de marca.
+  - *Rojo plano sin degradado*: menos profesional y sin la profundidad de la referencia.
+  - *Mantener `rgba(255,255,255,0.65)` en los títulos*: incumple el contraste AA exigido por la
+    especificación (FR-038).

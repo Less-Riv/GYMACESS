@@ -164,3 +164,30 @@ filas y no está cargando, muestra `SinResultados` (FR-017, FR-032, FR-033).
   se eliminan al cierre del sprint.
 - Los archivos `estilos.css`, `Clientes.css`, `Usuarios.css`, `Rutinas.css`, `MiCuenta.css`,
   `PuntoAcceso.css` e `Inicio.css` se eliminan cuando ninguna pantalla los importe (FR-050).
+
+### Barra lateral del panel
+
+La barra lateral usa el rojo de la marca y toma todos sus valores de los tokens del tema, sin
+colores sueltos en el componente:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-lateral-inicio` | `#c62828` | Parte superior del degradado vertical. |
+| `--color-lateral-fin` | `#8e1b1b` | Parte inferior del degradado vertical. |
+| `--color-lateral-texto` | `rgba(255, 255, 255, 0.88)` | Texto e iconos de los enlaces. |
+| `--color-lateral-texto-tenue` | `#ffe0e0` | Títulos de sección (rosa claro, en mayúsculas pequeñas). |
+| `--color-lateral-hover` | `rgba(255, 255, 255, 0.12)` | Fondo del hover de los enlaces. |
+| `--color-lateral-activo-fondo` | `#ffffff` | Fondo del enlace activo y del cuadro del logo. |
+| `--color-lateral-activo-texto` | `#c62828` | Texto e icono del enlace activo y del icono del logo. |
+| `--color-lateral-foco` | `#ffffff` | Contorno del foco de teclado sobre fondo rojo. |
+
+Reglas:
+
+- El enlace activo se muestra con fondo blanco, texto e icono en rojo de la marca y bordes
+  redondeados.
+- El hover de los demás enlaces conserva el mismo color de texto; el texto pasa a blanco puro
+  para mantener el contraste AA sobre el fondo translúcido del hover.
+- El foco de teclado de los enlaces es un contorno blanco de 2 px con desplazamiento de 2 px,
+  porque el foco global rojo no se distinguiría sobre el fondo de la barra lateral.
+- El menú contraído en celular conserva el mismo degradado: el color no cambia con el tamaño de
+  pantalla.

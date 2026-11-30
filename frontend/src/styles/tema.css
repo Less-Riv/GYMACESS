@@ -54,6 +54,16 @@
   /* Color: foco de teclado */
   --color-foco: #e53935;
 
+  /* Color: barra lateral del panel (rojo de la marca) */
+  --color-lateral-inicio: #c62828;                 /* degradado, parte superior */
+  --color-lateral-fin: #8e1b1b;                    /* degradado, parte inferior */
+  --color-lateral-texto: rgba(255, 255, 255, 0.88); /* enlaces e iconos */
+  --color-lateral-texto-tenue: #ffe0e0;            /* títulos de sección (rosa claro) */
+  --color-lateral-hover: rgba(255, 255, 255, 0.12); /* hover de los enlaces */
+  --color-lateral-activo-fondo: #ffffff;           /* elemento activo */
+  --color-lateral-activo-texto: #c62828;           /* texto e icono activos */
+  --color-lateral-foco: #ffffff;                   /* foco de teclado sobre rojo */
+
   /* Tipografía */
   --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --texto-xs: 0.75rem;
@@ -165,8 +175,12 @@ a {
   left: 0;
   bottom: 0;
   width: var(--ancho-barra-lateral);
-  background: var(--color-superficie);
-  border-right: var(--borde);
+  background: linear-gradient(
+    180deg,
+    var(--color-lateral-inicio) 0%,
+    var(--color-lateral-fin) 100%
+  );
+  border-right: none;
   display: flex;
   flex-direction: column;
   gap: var(--esp-3);
@@ -189,8 +203,8 @@ a {
   width: 32px;
   height: 32px;
   border-radius: var(--radio-sm);
-  background: var(--color-acento);
-  color: #ffffff;
+  background: var(--color-lateral-activo-fondo);
+  color: var(--color-lateral-activo-texto);
   flex: none;
 }
 
@@ -202,11 +216,11 @@ a {
 .panel-lateral-nombre {
   font-size: var(--texto-lg);
   font-weight: var(--peso-fuerte);
-  color: var(--color-texto);
+  color: var(--color-lateral-activo-fondo);
 }
 
 .panel-lateral-nombre span {
-  color: var(--color-acento);
+  color: var(--color-lateral-activo-fondo);
 }
 
 .panel-lateral-grupo {
@@ -222,7 +236,7 @@ a {
   font-weight: var(--peso-fuerte);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-texto-tenue);
+  color: var(--color-lateral-texto-tenue);
 }
 
 .panel-lateral-enlace {
@@ -231,20 +245,26 @@ a {
   gap: var(--esp-2);
   padding: var(--esp-2) var(--esp-2);
   border-radius: var(--radio-sm);
-  color: var(--color-texto-suave);
+  color: var(--color-lateral-texto);
   font-size: var(--texto-sm);
   font-weight: var(--peso-medio);
   text-decoration: none;
 }
 
 .panel-lateral-enlace:hover {
-  background: var(--color-superficie-alterna);
-  color: var(--color-texto);
+  background: var(--color-lateral-hover);
+  color: var(--color-lateral-activo-fondo);
 }
 
 .panel-lateral-enlace.activo {
-  background: var(--color-acento-suave);
-  color: var(--color-acento-fuerte);
+  background: var(--color-lateral-activo-fondo);
+  color: var(--color-lateral-activo-texto);
+  font-weight: var(--peso-fuerte);
+}
+
+.panel-lateral-enlace:focus-visible {
+  outline: 2px solid var(--color-lateral-foco);
+  outline-offset: 2px;
 }
 
 .panel-lateral-icono {
