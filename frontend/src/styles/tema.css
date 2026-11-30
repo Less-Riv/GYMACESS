@@ -1638,3 +1638,18 @@ button:disabled {
     padding: 0 var(--esp-3);
   }
 }
+/* Panel en tema claro: los controles nativos (listas desplegables, fecha,
+   autocompletado) deben usar el modo claro. El login conserva su tema oscuro. */
+.pagina-usuarios,
+.pagina-clientes,
+.pagina,
+.contenido-pagina,
+body:not(.pagina-login) {
+  color-scheme: light;
+}
+
+select,
+select option {
+  background-color: #ffffff;
+  color: #111827;
+}
