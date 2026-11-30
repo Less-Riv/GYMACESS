@@ -8,6 +8,15 @@
 /* ---------------------------------------------------------------------------
    Distribución: panel de marca (izquierda) + formulario (derecha)
    --------------------------------------------------------------------------- */
+   /* Paleta propia del login: no depende del tema global del panel. */
+.pagina-login {
+  --color-acento: #e53935;
+  --color-acento-claro: #ff5252;
+  --color-acento-suave: rgba(229, 57, 53, 0.14);
+  --color-fondo-oscuro: #0b0f1a;
+  --color-fondo-campo: #151b2c;
+  --color-borde-campo: rgba(255, 255, 255, 0.14);
+}
 .pagina-login {
   min-height: 100vh;
   display: grid;
@@ -65,6 +74,7 @@
 /* Titular del panel: mensaje principal, siempre visible (los slides del
    carrusel cambian debajo). Entra con un fundido suave al cargar. */
 .login-titular {
+  color: #f9fafb;
   margin: 0;
   font-size: clamp(1.7rem, 2.6vw, 2.4rem);
   font-weight: 800;

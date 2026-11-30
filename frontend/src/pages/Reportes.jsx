@@ -13,25 +13,34 @@ import FiltroReporte from '../components/FiltroReporte.jsx';
 import TablaReporte from '../components/TablaReporte.jsx';
 
 // Definición de las cuatro pestañas: tipo de reporte, estados admitidos por el
-// filtro, columnas del listado e indicadores de sus totales.
+// filtro y las secciones que cada pestaña muestra. Cada sección es un reporte
+// concreto con sus propias columnas y sus propios indicadores, porque pagos y
+// adeudos comparten pantalla pero son dos reportes distintos con datos
+// distintos (research.md §D9).
 const PESTANAS = [
   {
     id: 'clientes',
     etiqueta: 'Clientes',
     tipos: ['clientes'],
     estados: ['activo', 'inactivo'],
-    columnas: [
-      { clave: 'id_cliente', etiqueta: 'ID' },
-      { clave: 'nombre_completo', etiqueta: 'Cliente' },
-      { clave: 'correo', etiqueta: 'Correo' },
-      { clave: 'telefono', etiqueta: 'Teléfono' },
-      { clave: 'fecha_registro', etiqueta: 'Registro' },
-      { clave: 'estado', etiqueta: 'Estado' },
-    ],
-    indicadores: (totales) => [
-      { etiqueta: 'Clientes', valor: totales.total },
-      { etiqueta: 'Activos', valor: totales.por_estado?.activo ?? 0 },
-      { etiqueta: 'Inactivos', valor: totales.por_estado?.inactivo ?? 0 },
+    secciones: [
+      {
+        tipo: 'clientes',
+        titulo: 'Clientes',
+        columnas: [
+          { clave: 'id_cliente', etiqueta: 'ID' },
+          { clave: 'nombre_completo', etiqueta: 'Cliente' },
+          { clave: 'correo', etiqueta: 'Correo' },
+          { clave: 'telefono', etiqueta: 'Teléfono' },
+          { clave: 'fecha_registro', etiqueta: 'Registro' },
+          { clave: 'estado', etiqueta: 'Estado' },
+        ],
+        indicadores: (totales) => [
+          { etiqueta: 'Clientes', valor: totales.total },
+          { etiqueta: 'Activos', valor: totales.por_estado?.activo ?? 0 },
+          { etiqueta: 'Inactivos', valor: totales.por_estado?.inactivo ?? 0 },
+        ],
+      },
     ],
   },
   {
@@ -39,21 +48,27 @@ const PESTANAS = [
     etiqueta: 'Membresías',
     tipos: ['membresias'],
     estados: ['activo', 'vencida', 'suspendida', 'cancelada'],
-    columnas: [
-      { clave: 'id_membresia', etiqueta: 'ID' },
-      { clave: 'nombre_completo', etiqueta: 'Cliente' },
-      { clave: 'tipo_membresia', etiqueta: 'Tipo' },
-      { clave: 'fecha_inicio', etiqueta: 'Inicio' },
-      { clave: 'fecha_fin', etiqueta: 'Fin' },
-      { clave: 'estado', etiqueta: 'Estado' },
-      { clave: 'grupo', etiqueta: 'Grupo' },
-    ],
-    indicadores: (totales) => [
-      { etiqueta: 'Membresías', valor: totales.total },
-      { etiqueta: 'Activas', valor: totales.activas ?? 0 },
-      { etiqueta: 'Próximas a vencer', valor: totales.proximas_a_vencer ?? 0 },
-      { etiqueta: 'Vencidas', valor: totales.vencidas ?? 0 },
-      { etiqueta: 'Suspendidas o canceladas', valor: totales.suspendidas_o_canceladas ?? 0 },
+    secciones: [
+      {
+        tipo: 'membresias',
+        titulo: 'Membresías',
+        columnas: [
+          { clave: 'id_membresia', etiqueta: 'ID' },
+          { clave: 'nombre_completo', etiqueta: 'Cliente' },
+          { clave: 'tipo_membresia', etiqueta: 'Tipo' },
+          { clave: 'fecha_inicio', etiqueta: 'Inicio' },
+          { clave: 'fecha_fin', etiqueta: 'Fin' },
+          { clave: 'estado', etiqueta: 'Estado' },
+          { clave: 'grupo', etiqueta: 'Grupo' },
+        ],
+        indicadores: (totales) => [
+          { etiqueta: 'Membresías', valor: totales.total },
+          { etiqueta: 'Activas', valor: totales.activas ?? 0 },
+          { etiqueta: 'Próximas a vencer', valor: totales.proximas_a_vencer ?? 0 },
+          { etiqueta: 'Vencidas', valor: totales.vencidas ?? 0 },
+          { etiqueta: 'Suspendidas o canceladas', valor: totales.suspendidas_o_canceladas ?? 0 },
+        ],
+      },
     ],
   },
   {
@@ -61,19 +76,41 @@ const PESTANAS = [
     etiqueta: 'Pagos y adeudos',
     tipos: ['pagos', 'adeudos'],
     estados: [],
-    columnas: [
-      { clave: 'id_cliente', etiqueta: 'Cliente' },
-      { clave: 'monto', etiqueta: 'Monto' },
-      { clave: 'total_pagado', etiqueta: 'Pagado' },
-      { clave: 'saldo_pendiente', etiqueta: 'Saldo' },
-      { clave: 'estado_membresia', etiqueta: 'Membresía' },
-      { clave: 'fecha_fin', etiqueta: 'Vence' },
-    ],
-    indicadores: (totales) => [
-      { etiqueta: 'Pagos', valor: totales.total_pagos ?? 0 },
-      { etiqueta: 'Ingresos', valor: totales.total_ingresos ?? '0.00' },
-      { etiqueta: 'Clientes con adeudo', valor: totales.total_clientes_con_adeudo ?? 0 },
-      { etiqueta: 'Total adeudo', valor: totales.total_adeudo ?? '0.00' },
+    secciones: [
+      {
+        tipo: 'pagos',
+        titulo: 'Pagos del periodo',
+        columnas: [
+          { clave: 'id_pago', etiqueta: 'ID' },
+          { clave: 'nombre_completo', etiqueta: 'Cliente' },
+          { clave: 'membresia', etiqueta: 'Membresía' },
+          { clave: 'monto', etiqueta: 'Monto' },
+          { clave: 'fecha_pago', etiqueta: 'Fecha' },
+          { clave: 'metodo_pago', etiqueta: 'Método' },
+          { clave: 'estado', etiqueta: 'Estado' },
+        ],
+        indicadores: (totales) => [
+          { etiqueta: 'Pagos', valor: totales.total_pagos ?? 0 },
+          { etiqueta: 'Ingresos', valor: totales.total_ingresos ?? '0.00' },
+        ],
+      },
+      {
+        tipo: 'adeudos',
+        titulo: 'Adeudos pendientes',
+        columnas: [
+          { clave: 'id_cliente', etiqueta: 'ID' },
+          { clave: 'nombre_completo', etiqueta: 'Cliente' },
+          { clave: 'precio_membresia', etiqueta: 'Precio' },
+          { clave: 'total_pagado', etiqueta: 'Pagado' },
+          { clave: 'saldo_pendiente', etiqueta: 'Saldo' },
+          { clave: 'estado_membresia', etiqueta: 'Membresía' },
+          { clave: 'fecha_fin', etiqueta: 'Vence' },
+        ],
+        indicadores: (totales) => [
+          { etiqueta: 'Clientes con adeudo', valor: totales.total_clientes_con_adeudo ?? 0 },
+          { etiqueta: 'Total adeudo', valor: totales.total_adeudo ?? '0.00' },
+        ],
+      },
     ],
   },
   {
@@ -81,18 +118,24 @@ const PESTANAS = [
     etiqueta: 'Accesos',
     tipos: ['accesos'],
     estados: ['autorizado', 'rechazado'],
-    columnas: [
-      { clave: 'id_acceso', etiqueta: 'ID' },
-      { clave: 'nombre_completo', etiqueta: 'Cliente' },
-      { clave: 'fecha', etiqueta: 'Fecha' },
-      { clave: 'hora', etiqueta: 'Hora' },
-      { clave: 'resultado', etiqueta: 'Resultado' },
-      { clave: 'motivo', etiqueta: 'Motivo' },
-    ],
-    indicadores: (totales) => [
-      { etiqueta: 'Accesos', valor: totales.total },
-      { etiqueta: 'Autorizados', valor: totales.autorizados ?? 0 },
-      { etiqueta: 'Rechazados', valor: totales.rechazados ?? 0 },
+    secciones: [
+      {
+        tipo: 'accesos',
+        titulo: 'Accesos',
+        columnas: [
+          { clave: 'id_acceso', etiqueta: 'ID' },
+          { clave: 'nombre_completo', etiqueta: 'Cliente' },
+          { clave: 'fecha', etiqueta: 'Fecha' },
+          { clave: 'hora', etiqueta: 'Hora' },
+          { clave: 'resultado', etiqueta: 'Resultado' },
+          { clave: 'motivo', etiqueta: 'Motivo' },
+        ],
+        indicadores: (totales) => [
+          { etiqueta: 'Accesos', valor: totales.total },
+          { etiqueta: 'Autorizados', valor: totales.autorizados ?? 0 },
+          { etiqueta: 'Rechazados', valor: totales.rechazados ?? 0 },
+        ],
+      },
     ],
   },
 ];
@@ -241,17 +284,14 @@ export default function Reportes() {
           onLimpiar={limpiarFiltros}
         />
 
-        {activa.tipos.map((tipo) => {
-          const reporte = datos[tipo];
+        {activa.secciones.map((seccion) => {
+          const reporte = datos[seccion.tipo];
           if (!reporte) return null;
-          const indicadores = PESTANAS.find((p) => p.id === pestana);
           return (
-            <section className="tarjeta-oscura" key={tipo}>
-              <h2>
-                {tipo === 'adeudos' ? 'Adeudos pendientes' : tipo.charAt(0).toUpperCase() + tipo.slice(1)}
-              </h2>
+            <section className="tarjeta-oscura" key={seccion.tipo}>
+              <h2>{seccion.titulo}</h2>
               <div className="indicadores">
-                {(indicadores?.indicadores(reporte.totales) || []).map((indicador) => (
+                {seccion.indicadores(reporte.totales || {}).map((indicador) => (
                   <TarjetaIndicador
                     key={indicador.etiqueta}
                     etiqueta={indicador.etiqueta}
@@ -260,16 +300,16 @@ export default function Reportes() {
                 ))}
               </div>
               <TablaReporte
-                columnas={indicadores?.columnas || []}
+                columnas={seccion.columnas}
                 filas={reporte.filas || []}
                 paginacion={reporte.paginacion}
                 cargando={cargando}
-                onCambiarPagina={(pagina) => cambiarPagina(tipo, pagina)}
+                onCambiarPagina={(pagina) => cambiarPagina(seccion.tipo, pagina)}
               />
               <button
                 type="button"
                 className="boton-primario"
-                onClick={() => exportar(tipo)}
+                onClick={() => exportar(seccion.tipo)}
               >
                 Exportar a PDF
               </button>

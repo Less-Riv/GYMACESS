@@ -2,27 +2,30 @@
 
 Reporte de Impacto de la Sincronización
 
-- Cambio de versión: 1.1.0 → 1.2.0 (cuarto sprint del MVP).
-  Se adopta sin modificaciones el contenido de docs/reglas.md, que
-  ya declara la versión 1.1.0 tras su enmienda 1.0.0 → 1.1.0
-  (cambio de MongoDB a MySQL local).
+- Cambio de versión: 1.2.0 → 1.3.0 (MINOR). Se autoriza el Sprint 5 de
+  rediseño visual, limitado a `frontend/`, y se añade la sección que fija
+  sus límites. No se elimina ni se redefine ningún principio.
 
-- Principios modificados: ninguno. Se adoptan los once principios
-  (I a XI) de forma literal desde docs/reglas.md.
+- Principios modificados:
+  * I. Alcance, MVP y Fuente de Verdad → el MVP sigue siendo de cuatro
+    sprints; se reconoce el Sprint 5 como mejora visual aislada en
+    `frontend/`, sin cambios en backend, API ni base de datos.
+  * II. Arquitectura con Responsabilidades Separadas → el rediseño visual
+    NO DEBE requerir cambios en backend, API REST ni base de datos.
+  * X. Pruebas → el Sprint 5 NO DEBE introducir regresiones.
+  * XI. UX/UI Profesional y Sencilla → se amplía con tokens de diseño,
+    componentes base, accesibilidad y adaptación a distintos tamaños.
 
-- Secciones añadidas: todo el contenido de la plantilla base se
-  sustituye por "Principios Fundamentales", "Tecnologías y
-  Dependencias", "Flujo de Desarrollo", "Decisiones Pendientes"
-  y "Gobernanza".
+- Secciones añadidas: "Alcance del Sprint 5: Rediseño Visual (NO
+  NEGOCIABLE)".
 
-- Secciones eliminadas: los marcadores de la plantilla base
-  ([PROJECT_NAME], [PRINCIPLE_N_NAME], [SECTION_N_NAME],
-  [GOVERNANCE_RULES], [CONSTITUTION_VERSION], [RATIFICATION_DATE],
-  [LAST_AMENDED_DATE]).
+- Secciones eliminadas: ninguna.
 
 - Elementos pendientes:
   * TODO(RATIFICATION_DATE): la fecha de ratificación sigue
     pendiente de confirmación por el equipo.
+  * `docs/project-context.md` todavía declara cuatro sprints; su
+    actualización queda fuera de esta enmienda.
 
 - Este reporte es material temporal de revisión y debe eliminarse
   antes de hacer commit del archivo enmendado.
@@ -40,8 +43,14 @@ estado de las membresías, registrar pagos y validar el acceso de los clientes.
 También contará con diferentes roles para limitar el acceso a las funciones
 según las responsabilidades de cada usuario.
 
-El desarrollo del MVP se realizará en cuatro sprints y utilizará una arquitectura
-basada en React, Node.js, Express y MySQL.
+El MVP se desarrollará en cuatro sprints y utilizará una arquitectura basada en
+React, Node.js, Express y MySQL.
+
+Tras la verificación y el cierre del MVP se contempla un **Sprint 5 de rediseño
+visual**, aprobado por el equipo el 2026-11-29. El Sprint 5 es una mejora de la
+capa de presentación: se ejecuta **únicamente en `frontend/`** y NO modifica el
+backend, la API REST ni la base de datos. El Sprint 5 no agrega funcionalidades
+al alcance funcional del MVP.
 
 El detalle de los requisitos, módulos, entidades, reglas de negocio y sprints
 se encuentra en la documentación del proyecto y constituye la fuente de verdad
@@ -56,7 +65,15 @@ para el desarrollo.
 * NO se deben agregar funcionalidades que no formen parte del alcance sin
   autorización previa del equipo.
 
-* El desarrollo DEBE realizarse en cuatro sprints y respetar el orden establecido.
+* El MVP DEBE realizarse en cuatro sprints y respetar el orden establecido.
+
+* El Sprint 5 de rediseño visual DEBE ejecutarse después de la verificación
+  completa del MVP y DEBE limitarse a `frontend/`.
+
+* El Sprint 5 NO DEBE modificar el backend, la API REST, la base de datos ni
+  las reglas de negocio.
+
+* El Sprint 5 NO DEBE agregar funcionalidades nuevas al alcance del MVP.
 
 * El MVP DEBE concentrarse en las funciones principales del gimnasio:
   clientes, membresías, pagos, reconocimiento facial, control de acceso,
@@ -73,6 +90,10 @@ para el desarrollo.
 
 * Justificación: mantener un alcance definido permite desarrollar un sistema
   funcional y evitar que el proyecto crezca de manera innecesaria.
+
+* Justificación adicional: aislar el rediseño visual en `frontend/` permite
+  mejorar la experiencia de uso sin poner en riesgo la lógica de negocio ni los
+  datos ya verificados del MVP.
 
 ### II. Arquitectura con Responsabilidades Separadas (NO NEGOCIABLE)
 
@@ -94,6 +115,9 @@ para el desarrollo.
 
 * El reconocimiento facial y el control de acceso DEBEN mantenerse como
   módulos independientes, aunque puedan comunicarse entre ellos.
+
+* Un rediseño o una mejora visual del frontend NO DEBE requerir cambios en el
+  backend, en la API REST ni en la base de datos.
 
 * Justificación: separar las responsabilidades facilita el mantenimiento,
   las pruebas y futuras modificaciones del sistema.
@@ -405,6 +429,13 @@ la información de los usuarios.
 * Cuando una funcionalidad dependa del backend y la base de datos, DEBE
   comprobarse su funcionamiento de extremo a extremo.
 
+* El Sprint 5 NO DEBE introducir regresiones: la suite de pruebas del backend
+  DEBE seguir pasando completa y con el mismo número de pruebas.
+
+* Cuando una funcionalidad cambie solo en su presentación, DEBE verificarse que
+  su comportamiento observable y los datos que devuelve siguen siendo los
+  mismos.
+
 ### XI. UX/UI Profesional y Sencilla
 
 * La interfaz DEBE ser clara, sencilla y fácil de utilizar.
@@ -421,6 +452,25 @@ la información de los usuarios.
 
 * Los elementos visuales DEBEN utilizarse para facilitar la interpretación
   de la información.
+
+* El diseño DEBE definirse con tokens de color, tipografía, espaciado, bordes
+  y sombras declarados en un único archivo de tema.
+
+* NO DEBEN quedar colores ni espaciados escritos directamente en las páginas,
+  salvo casos justificados y documentados en el sprint.
+
+* Las pantallas DEBEN reutilizar componentes base comunes (botones, campos,
+  tablas, tarjetas, avisos, estados de carga y estados de vacío).
+
+* La interfaz DEBE poder operarse con teclado, DEBE mostrar el foco visible y
+  DEBE cumplir un contraste mínimo AA.
+
+* La interfaz DEBE verse correctamente en anchos de 360 px, 768 px y 1280 px,
+  sin desplazamiento horizontal de la página.
+
+* Justificación: un sistema de diseño único evita que las pantallas crezcan de
+  forma inconsistente, mejora la accesibilidad y reduce el esfuerzo de
+  mantenimiento del frontend.
 
 ## Tecnologías y Dependencias
 
@@ -458,6 +508,15 @@ Para implementar cada sprint, el equipo DEBE:
 8. Integrar los cambios.
 9. Actualizar la documentación cuando sea necesario.
 
+Para el Sprint 5, el equipo DEBE además:
+
+1. Confirmar que la suite de pruebas del backend pasa completa antes de
+   comenzar.
+2. Rediseñar únicamente los archivos de `frontend/`.
+3. Verificar al cierre que el backend, la API y la base de datos no presentan
+   diferencias respecto al Sprint 4.
+4. Documentar el antes y el después, y cerrar con un informe de calidad.
+
 Una funcionalidad se considera terminada cuando:
 
 * Está implementada.
@@ -483,7 +542,55 @@ por ejemplo:
 
 `fix/error-acceso`
 
+`sprint-5-rediseno`
+
 Los commits DEBEN ser pequeños y describir claramente el cambio realizado.
+
+## Alcance del Sprint 5: Rediseño Visual (NO NEGOCIABLE)
+
+El Sprint 5 es un sprint de mejora visual aprobado por el equipo el 2026-11-29.
+Su propósito es unificar y profesionalizar la interfaz del sistema sin alterar
+el comportamiento de ninguna funcionalidad ya verificada.
+
+### Límites de modificación
+
+* El Sprint 5 DEBE limitarse a los archivos de `frontend/`.
+
+* El Sprint 5 NO DEBE modificar `backend/`, `database/` ni los scripts de
+  validación de extremo a extremo.
+
+* El Sprint 5 NO DEBE alterar rutas, controladores, modelos, servicios ni
+  middlewares de la API REST.
+
+* El Sprint 5 NO DEBE alterar la estructura ni los datos de MySQL.
+
+* El Sprint 5 NO DEBE cambiar reglas de negocio, roles, permisos ni la
+  validación de datos en el backend.
+
+* El Sprint 5 NO DEBE introducir funcionalidades nuevas ni modificar los
+  flujos funcionales existentes.
+
+* El Sprint 5 NO DEBE modificar la pantalla de inicio de sesión ni sus
+  animaciones.
+
+### Condiciones de cierre
+
+* La suite de pruebas del backend DEBE seguir pasando completa y con el mismo
+  número de pruebas.
+
+* El flujo extremo a extremo de reportes DEBE seguir funcionando.
+
+* El rediseño DEBE documentarse con capturas de "antes" y "después" y con un
+  informe de calidad del sprint.
+
+* El sistema de diseño y los componentes base DEBEN quedar documentados en
+  `docs/`.
+
+### Justificación
+
+El Sprint 5 mejora la presentación sin tocar el comportamiento ya verificado,
+por lo que el riesgo de regresión se concentra en el frontend y puede validarse
+con evidencia objetiva.
 
 ## Decisiones Pendientes
 
@@ -499,6 +606,10 @@ aprobadas por el equipo:
 * Método de generación de reportes.
 * Diseño final del dashboard.
 * Método de despliegue, si se requiere una demostración en línea.
+* Sistema de diseño del Sprint 5: librería de componentes de interfaz o CSS
+  propio (recomendación: CSS propio, sin dependencias nuevas).
+* Menú lateral en pantallas pequeñas: contraído o menú de hamburguesa.
+* Prioridad de pantallas del Sprint 5 si el tiempo no alcanza.
 
 ## Gobernanza
 
@@ -522,7 +633,14 @@ aprobadas por el equipo:
 
 * Cualquier desviación DEBE justificarse y ser conocida por el equipo.
 
-**Versión:** 1.2.0
+* La constitución DEBE mantenerse sincronizada con su copia legible en
+  `docs/reglas.md`.
+
+* Los cambios que solo afecten la capa visual del frontend y respeten el
+  alcance del Sprint 5 NO REQUIEREN una enmienda de versión; el resto de
+  cambios DEBE seguir el criterio de versionamiento indicado.
+
+**Versión:** 1.3.0
 **Redactada:** 2026-10-06
 **Ratificación:** TODO(RATIFICATION_DATE): el equipo aún no confirma la fecha de adopción
-**Última enmienda:** 2026-11-04
+**Última enmienda:** 2026-11-29

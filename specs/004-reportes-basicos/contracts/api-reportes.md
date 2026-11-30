@@ -28,7 +28,7 @@ Todos los endpoints de consulta aceptan estos parámetros de consulta:
 | `desde` | ISO `YYYY-MM-DD` | Primer día del mes anterior | 400 `VALIDACION` si el formato no es ISO |
 | `hasta` | ISO `YYYY-MM-DD` | Hoy | 400 `VALIDACION` si el formato no es ISO |
 | `estado` | enumerated | Sin filtro | Solo en los reportes que lo admiten; 400 `VALIDACION` si el valor no está en el listado |
-| `pagina` | Entero >= 1 | 1 | Se normaliza a 1 si no es válida |
+| `pagina` | Entero >= 1 | 1 | Se normaliza a 1 si no es válida. El tamaño de página es de **20** registros |
 
 - **400** `VALIDACION` si `desde` > `hasta` (mensaje: "El periodo es inválido: desde no puede ser
   posterior a hasta") o si un formato no es ISO (mensaje: "El parámetro <campo> debe tener formato
@@ -41,7 +41,10 @@ Todos los endpoints de consulta aceptan estos parámetros de consulta:
 | Clientes | `activo`, `inactivo` | `clientes.estado` |
 | Membresías | `activo`, `vencida`, `suspendida`, `cancelada` | `membresias.estado` |
 | Accesos | `autorizado`, `rechazado` | `accesos.resultado` |
-| Pagos y adeudos | No admiten filtro por estado | — |
+| Pagos y adeudos | No admiten filtro por estado; enviarlo responde 400 `VALIDACION` | - |
+
+> El reporte de adeudos no se acota por periodo: el adeudo es un saldo actual y no una magnitud de
+> un periodo. El periodo recibido se devuelve en el envelope como referencia.
 
 ## Envelope de la respuesta
 
@@ -90,18 +93,20 @@ Detalle: `id_cliente`, `nombre_completo`, `correo`, `telefono`, `fecha_registro`
       "estado": "activo"
     }
   ],
-  "paginacion": { "pagina": 1, "limite": 20, "total": 108, "totalPaginas": 6 }
+  "paginacion": { "pagina": 1, "limite": 20, "total": 120, "totalPaginas": 6 }
 }
 ```
 
 - El filtro por periodo se aplica sobre `clientes.fecha_registro` (FR-012, RN-27).
-- `totales.total` cuenta el conjunto filtrado completo; `paginacion.total` también.
+- `totales.total` cuenta el conjunto filtrado completo; `paginacion.total` también. Los dos valores
+  coinciden, y ambos respetan el filtro aplicado: con un filtro de estado, los totales son los del
+  conjunto filtrado (FR-017).
 
 ## Reporte de membresías
 
 `GET /api/reportes/membresias?desde=&hasta=&estado=&pagina=` 🔒 admin
 
-Detalle: `id_membresia`, `id_cliente`, `nombre_compliente`, `tipo_membresia`, `fecha_inicio`,
+Detalle: `id_membresia`, `id_cliente`, `nombre_completo`, `tipo_membresia`, `fecha_inicio`,
 `fecha_fin`, `estado`, `grupo`.
 
 ```json
@@ -119,7 +124,7 @@ Detalle: `id_membresia`, `id_cliente`, `nombre_compliente`, `tipo_membresia`, `f
     {
       "id_membresia": 14,
       "id_cliente": 1,
-      "nombre_compliente": "Ana Pérez",
+      "nombre_completo": "Ana Pérez",
       "tipo_membresia": "Mensual",
       "fecha_inicio": "2026-10-03",
       "fecha_fin": "2026-11-03",
@@ -140,7 +145,7 @@ Detalle: `id_membresia`, `id_cliente`, `nombre_compliente`, `tipo_membresia`, `f
 
 `GET /api/reportes/pagos?desde=&hasta=&pagina=` 🔒 admin
 
-Detalle: `id_pago`, `id_cliente`, `nombre_compliente`, `membresia`, `monto`, `fecha_pago`,
+Detalle: `id_pago`, `id_cliente`, `nombre_completo`, `membresia`, `monto`, `fecha_pago`,
 `metodo_pago`, `estado`.
 
 ```json
@@ -152,7 +157,7 @@ Detalle: `id_pago`, `id_cliente`, `nombre_compliente`, `membresia`, `monto`, `fe
     {
       "id_pago": 88,
       "id_cliente": 1,
-      "nombre_compliente": "Ana Pérez",
+      "nombre_completo": "Ana Pérez",
       "membresia": "Mensual",
       "monto": "450.00",
       "fecha_pago": "2026-10-03",
@@ -172,7 +177,7 @@ Detalle: `id_pago`, `id_cliente`, `nombre_compliente`, `membresia`, `monto`, `fe
 
 `GET /api/reportes/adeudos?desde=&hasta=&pagina=` 🔒 admin
 
-Detalle: `id_cliente`, `nombre_compliente`, `precio_membresia`, `total_pagado`,
+Detalle: `id_cliente`, `nombre_completo`, `precio_membresia`, `total_pagado`,
 `saldo_pendiente`, `estado_membresia`, `fecha_fin`.
 
 ```json
@@ -183,7 +188,7 @@ Detalle: `id_cliente`, `nombre_compliente`, `precio_membresia`, `total_pagado`,
   "filas": [
     {
       "id_cliente": 7,
-      "nombre_compliente": "Luis Gómez",
+      "nombre_completo": "Luis Gómez",
       "precio_membresia": "450.00",
       "total_pagado": "150.00",
       "saldo_pendiente": "300.00",
@@ -205,7 +210,7 @@ Detalle: `id_cliente`, `nombre_compliente`, `precio_membresia`, `total_pagado`,
 
 `GET /api/reportes/accesos?desde=&hasta=&estado=&pagina=` 🔒 admin
 
-Detalle: `id_acceso`, `id_cliente`, `nombre_compliente`, `fecha`, `hora`, `resultado`, `motivo`.
+Detalle: `id_acceso`, `id_cliente`, `nombre_completo`, `fecha`, `hora`, `resultado`, `motivo`.
 
 ```json
 {
@@ -216,7 +221,7 @@ Detalle: `id_acceso`, `id_cliente`, `nombre_compliente`, `fecha`, `hora`, `resul
     {
       "id_acceso": 900,
       "id_cliente": 1,
-      "nombre_compliente": "Ana Pérez",
+      "nombre_completo": "Ana Pérez",
       "fecha": "2026-10-03",
       "hora": "07:12:00",
       "resultado": "autorizado",
@@ -248,6 +253,9 @@ Donde `<tipo>` es uno de `clientes`, `membresias`, `pagos`, `adeudos` y `accesos
   entrenamiento.
 - Los caracteres fuera del conjunto WinAnsi producen **400** `VALIDACION` con un mensaje claro, en
   lugar de un archivo corrupto (FR-021, research.md §D1).
+- El límite de exportación es de **10.000 filas**. Si el conjunto filtrado lo supera, el archivo
+  contiene solo las primeras 10.000 filas, `X-Reporte-Truncado` vale `true` y el propio PDF incluye
+  una nota de pie que lo indica (FR-019, RN-29).
 
 **Encabezados de control** (siempre presentes):
 

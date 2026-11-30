@@ -67,15 +67,22 @@ test('US-S2-02: el recepcionista asigna una membresía y recibe fechas calculada
   if (saltar(t)) return;
   const idCliente = await crearClientePrueba('asigna1@membresias.test');
 
+  const sumarDias = (fecha, dias) => {
+    const d = new Date(`${fecha}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + dias);
+    return d.toISOString().slice(0, 10);
+  };
+  const hoy = new Date().toISOString().slice(0, 10);
+
   const respuesta = await request(app)
     .post('/api/membresias')
     .set('Authorization', `Bearer ${tokens.recepcionista}`)
-    .send({ id_cliente: idCliente, id_tipo_membresia: idTipoMensual, fecha_inicio: '2026-10-15' })
+    .send({ id_cliente: idCliente, id_tipo_membresia: idTipoMensual, fecha_inicio: hoy })
     .expect(201);
 
   assert.equal(respuesta.body.membresia.estado, 'activo');
-  assert.equal(respuesta.body.membresia.fecha_inicio, '2026-10-15');
-  assert.equal(respuesta.body.membresia.fecha_fin, '2026-11-14', 'fin = inicio + 30 días');
+  assert.equal(respuesta.body.membresia.fecha_inicio, hoy);
+  assert.equal(respuesta.body.membresia.fecha_fin, sumarDias(hoy, 30), 'fin = inicio + 30 días');
   assert.equal(respuesta.body.membresia.tipo, 'Mensual');
 });
 

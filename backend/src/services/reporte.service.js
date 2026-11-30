@@ -360,12 +360,22 @@ export async function prepararExportacion(tipo, filtros) {
   };
 }
 
-// Totales del reporte en forma de lista etiqueta/valor para el PDF.
+// Totales del reporte en forma de lista etiqueta/valor para el PDF. Un
+// desglose por estado se escribe como pares legibles, no como objeto.
 export function totalesParaPdf(totales) {
   return Object.entries(totales).map(([clave, valor]) => ({
     etiqueta: ETIQUETAS_TOTAL[clave] || clave,
-    valor,
+    valor: valorParaPdf(valor),
   }));
+}
+
+function valorParaPdf(valor) {
+  if (valor === null || valor === undefined) return '0';
+  if (typeof valor === 'object') {
+    const pares = Object.entries(valor).map(([clave, cantidad]) => `${clave}: ${cantidad}`);
+    return pares.length > 0 ? pares.join(', ') : 'sin datos';
+  }
+  return String(valor);
 }
 
 // Etiquetas legibles de los totales en el archivo exportado.
