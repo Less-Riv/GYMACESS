@@ -440,7 +440,7 @@ cualquier cosa responde 403.
       `.env`, no hay secretos en el código y `backend/.env.example` documenta todas las
       variables sin valores reales; documentar en `database/README.md` el usuario de
       MySQL dedicado (no `root`).
-- [ ] T066 Ejecutar la guía `specs/001-base-usuarios-clientes/quickstart.md` completa
+- [x] T066 Ejecutar la guía `specs/001-base-usuarios-clientes/quickstart.md` completa
       (escenarios V1–V9) en el entorno de desarrollo y corregir cualquier desviación;
       verificar SC-001 a SC-007.
 - [X] T067 [P] Actualizar `README.md` de la raíz con la estructura del proyecto, los

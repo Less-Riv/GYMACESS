@@ -435,3 +435,28 @@
   .pagina-usuarios .avisos { padding: 0 1.25rem; }
   .pagina-usuarios .contenido { padding: 0 1.25rem 1.5rem; }
 }
+/* Formulario compacto: los campos no se estiran con la altura de la tarjeta */
+.pagina-usuarios .tarjeta-oscura,
+.pagina-usuarios .tarjeta,
+.pagina-usuarios .panel-formulario {
+  align-self: start;
+  height: auto;
+}
+
+.pagina-usuarios form,
+.pagina-usuarios .formulario {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 0.9rem;
+  height: auto;
+}
+
+.pagina-usuarios form .campo,
+.pagina-usuarios .formulario .campo {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 0;
+}
+

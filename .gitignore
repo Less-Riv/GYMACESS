@@ -17,6 +17,9 @@ npm-debug.log*
 *.tmp
 *.swp
 
+# Archivos generados en las pruebas manuales (exportaciones de ejemplo)
+reporte-prueba.pdf
+
 # Archivos físicos de base de datos (FR-023: no subir archivos de MySQL)
 *.ibd
 *.frm
@@ -30,3 +33,4 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+opencode.json

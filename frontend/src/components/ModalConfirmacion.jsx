@@ -1,8 +1,9 @@
-// Modal de confirmación para acciones sensibles (T024; principio XI de
-// docs/reglas.md: confirmar antes de acciones que modifican información).
-// La lógica no cambia (cierre con Escape y callbacks); solo se rediseña la
-// presentación con el tema oscuro compartido.
+// Modal de confirmación para acciones sensibles (Sprint 5; principio XI de la
+// constitución: confirmar antes de acciones que modifican información).
+// La lógica no cambia (cierre con Escape y callbacks); solo se adapta al
+// tema claro del panel con los componentes compartidos.
 import { useEffect } from 'react';
+import Boton from './Boton.jsx';
 
 export default function ModalConfirmacion({
   titulo,
@@ -23,25 +24,18 @@ export default function ModalConfirmacion({
 
   return (
     <div
-      className="modal-fondo"
+      className="panel-modal-fondo"
       role="dialog"
       aria-modal="true"
       aria-label={titulo}
       onClick={alCancelar}
     >
-      <div
-        className="tarjeta-oscura modal-caja"
-        onClick={(evento) => evento.stopPropagation()}
-      >
+      <div className="panel-modal-caja" onClick={(evento) => evento.stopPropagation()}>
         <h2>{titulo}</h2>
-        <p className="modal-mensaje">{mensaje}</p>
-        <div className="modal-acciones">
-          <button type="button" className="boton-primario" onClick={alConfirmar}>
-            {textoConfirmar}
-          </button>
-          <button type="button" className="boton-secundario" onClick={alCancelar}>
-            {textoCancelar}
-          </button>
+        <p className="panel-modal-mensaje">{mensaje}</p>
+        <div className="panel-modal-acciones">
+          <Boton tipo="primario" texto={textoConfirmar} onClick={alConfirmar} />
+          <Boton tipo="secundario" texto={textoCancelar} onClick={alCancelar} />
         </div>
       </div>
     </div>

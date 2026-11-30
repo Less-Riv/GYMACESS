@@ -115,8 +115,26 @@ aviso (las pruebas que no requieren motor se ejecutan igualmente).
 
 La guía de validación completa de extremo a extremo está en
 `specs/001-base-usuarios-clientes/quickstart.md`,
-`specs/002-membresias-pagos-acceso-facial/quickstart.md` y
-`specs/003-entrenadores-rutinas-dashboard/quickstart.md`.
+`specs/002-membresias-pagos-acceso-facial/quickstart.md`,
+`specs/003-entrenadores-rutinas-dashboard/quickstart.md` y
+`specs/004-reportes-basicos/quickstart.md`.
+
+### Scripts de validación de extremo a extremo
+
+En la raíz del repositorio hay scripts de apoyo para la validación de los
+reportes y de los flujos de los sprints anteriores. Requieren el backend en
+marcha (`cd backend && npm start`) y la base de datos de desarrollo con la
+semilla del Sprint 4 cargada.
+
+| Script | Qué hace |
+|--------|----------|
+| `node scripts/validar-sprint-1-extremo-a-extremo.js` | Ejecuta los escenarios V1 a V9 del Sprint 1 contra el backend en marcha (40 comprobaciones) |
+| `node scripts/validar-sprint-3-extremo-a-extremo.js` | Ejecuta los escenarios 3.1 a 3.8 del Sprint 3 contra el backend en marcha (48 comprobaciones) |
+| `node scripts/cargar-semilla-sprint4.js` | Carga las semillas de datos del Sprint 2, 3 y 4 en la base de desarrollo y comprueba cuántos datos quedan |
+| `node scripts/comprobar-base-desarrollo.js` | Muestra los tipos de membresía, los usuarios de apoyo y los clientes de la semilla |
+| `node scripts/validar-reportes-extremo-a-extremo.js` | Ejecuta los escenarios de `specs/004-reportes-basicos/quickstart.md` §4 contra el backend en marcha |
+| `node scripts/comprobar-pdf-exportado.js` | Descomprime los flujos del PDF exportado y comprueba el título, las cabeceras, los totales, los acentos y la ausencia de datos sensibles |
+| `node scripts/generar-reporte-pruebas.js` | Ejecuta la suite archivo por archivo y regenera `resultados-pruebas.txt` y `resultados-pruebas.csv` |
 
 ## Roles del sistema
 

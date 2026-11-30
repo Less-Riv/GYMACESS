@@ -156,3 +156,23 @@ cuerpos exactos están en los contratos.
 3. Repasar los escenarios clave de los Sprints 1 y 2 (login, clientes, membresías, pagos,
    identificación facial y validación de acceso). **Esperado**: siguen funcionando sin cambios
    (FR-029).
+
+## 4. Registro de resultados
+
+*Validación ejecutada el 2026-11-13 contra el backend local con la base de desarrollo y las
+semillas del Sprint 3 cargadas. Los escenarios de la sección 3 se ejecutaron con
+`node scripts/validar-sprint-3-extremo-a-extremo.js`, que recorre 48 comprobaciones sobre la API
+REST. La suite completa del backend (`npm test` en `backend/`) cubre además los criterios
+automatizables de cada historia.*
+
+| Escenario | Resultado | Observaciones | Fecha |
+| --------- | --------- | ------------- | ----- |
+| 3.1 Registro de entrenadores | Correcto | Alta de la ficha por el administrador (201); el entrenador y el cliente reciben 403 al consultar el personal; un `id_usuario` no numérico responde 400; la modificación del teléfono responde 200 y un estado fuera del ENUM responde 400 | 2026-11-13 |
+| 3.2 Asignación de entrenador a cliente | Correcto | Asignación creada (201); la asignación duplicada responde 409; la asignación sin entrenador responde 400; el listado incluye la asignación y el cliente recibe 403 | 2026-11-13 |
+| 3.3 Creación de rutinas | Correcto | Rutina creada por el entrenador de la carga (201); una rutina sin ejercicios y un ejercicio sin series, repeticiones ni instrucciones responden 400 (RN-18); el administrador recibe 403 al crear rutinas; la modificación y el reemplazo de ejercicios responden 200 | 2026-11-13 |
+| 3.4 Objetivos y progresos | Correcto | Objetivo y progreso creados (201); los datos obligatorios ausentes responden 400; el estado fuera del ENUM responde 400; el listado de progresos devuelve los registros | 2026-11-13 |
+| 3.5 Vista propia del cliente | Correcto | El cliente recibe 200 con su rutina activa, sus objetivos y sus progresos; el administrador y el entrenador reciben 403 | 2026-11-13 |
+| 3.6 Dashboard administrativo | Correcto | El administrador recibe 200 con los indicadores de clientes, membresías, accesos, entrenadores, asignaciones, rutinas, objetivos y progresos; el cliente y el entrenador reciben 403 | 2026-11-13 |
+| 3.7 Carga del personal | Correcto | El administrador recibe 200 con el personal y los pendientes de asignación; el entrenador y el cliente reciben 403 en `/api/personal`; el entrenador recibe 200 en `/api/personal/mi-carga` y el cliente recibe 403 | 2026-11-13 |
+| 3.8 Auditoría y regresión | Correcto | La auditoría registra `asignar_entrenador`, `crear_rutina`, `registrar_objetivo` y `registrar_progreso` con usuario, módulo, fecha, resultado y descripción; la suite completa cubre además `reasignar_entrenador` y `modificar_rutina`; el recepcionista, el entrenador y el cliente reciben 403 | 2026-11-13 |
+| Suite completa del backend | Correcto | 297 pruebas superadas, 0 fallidas, 0 canceladas y 0 omitidas | 2026-11-13 |

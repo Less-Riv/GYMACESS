@@ -36,3 +36,63 @@
 .pagina-rutinas fieldset .campo + .campo { margin-top: 0.8rem; }
 
 .pagina-rutinas fieldset .boton-secundario { margin-top: 0.9rem; }
+
+/* Formulario de rutina: una columna, campos completos y ejercicios en tarjetas claras */
+.pagina-rutinas form.formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1rem;
+  max-width: 760px;
+  height: auto;
+}
+
+.pagina-rutinas form.formulario > h2,
+.pagina-rutinas form.formulario > h3 {
+  margin: 0;
+}
+
+.pagina-rutinas form.formulario .campo {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.pagina-rutinas form.formulario .campo input,
+.pagina-rutinas form.formulario .campo textarea,
+.pagina-rutinas form.formulario .campo select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Cada ejercicio: tarjeta clara con sus campos en dos columnas */
+.pagina-rutinas fieldset {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  color: #111827;
+}
+
+.pagina-rutinas fieldset legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-acento);
+}
+
+.pagina-rutinas fieldset .campo { margin: 0; }
+.pagina-rutinas fieldset .campo:last-of-type { grid-column: 1 / -1; }
+.pagina-rutinas fieldset .boton-secundario { grid-column: 1 / -1; justify-self: start; margin-top: 0; }
+
+.pagina-rutinas form.formulario .form-acciones {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .pagina-rutinas fieldset { grid-template-columns: 1fr; }
+}
