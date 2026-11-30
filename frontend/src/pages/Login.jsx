@@ -4,7 +4,7 @@
 // La lógica de autenticación, los campos (correo y contraseña) y la llamada
 // a la API no cambian respecto del Sprint 1.
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import './Login.css';
 
@@ -240,6 +240,13 @@ export default function Login() {
             ¿Olvidaste tu contraseña? Pide a recepción que la restablezca.
           </p>
         </form>
+
+        {/* Enlace discreto al aviso de privacidad (Sprint 6, US-S6-03-A).
+            Es la única adición a la portada: no toca el formulario, el
+            carrusel ni sus animaciones. */}
+        <Link to="/privacidad" className="login-enlace-privacidad">
+          Aviso de privacidad
+        </Link>
       </section>
     </main>
   );

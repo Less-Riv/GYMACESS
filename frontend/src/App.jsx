@@ -7,6 +7,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import RutaProtegida from './components/RutaProtegida.jsx';
 import Layout from './components/Layout.jsx';
 import Login from './pages/Login.jsx';
+import AvisoPrivacidad from './pages/AvisoPrivacidad.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Clientes from './pages/Clientes.jsx';
 import ClienteDetalle from './pages/ClienteDetalle.jsx';
@@ -28,6 +29,11 @@ export default function App() {
     <Routes>
       {/* Portada: se conserva exactamente como está, fuera del panel. */}
       <Route path="/login" element={<Login />} />
+
+      {/* Aviso de privacidad: ruta pública, fuera del área protegida y sin
+          `RutaProtegida`, para poder consultarla sin iniciar sesión.
+          Se declara antes de la ruta comodín para no ser absorbida por ella. */}
+      <Route path="/privacidad" element={<AvisoPrivacidad />} />
 
       {/* Panel: todas las pantallas autenticadas. */}
       <Route element={<Layout />}>

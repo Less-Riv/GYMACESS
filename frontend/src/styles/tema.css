@@ -101,6 +101,7 @@
   --ancho-barra-lateral: 260px;
   --alto-barra-superior: 64px;
   --ancho-contenido: 1200px;
+  --ancho-aviso: 900px;
   --radio-foco: 4px;
 }
 
@@ -1652,4 +1653,157 @@ select,
 select option {
   background-color: #ffffff;
   color: #111827;
+}
+
+/* ---------------------------------------------------------------------------
+   AVISO DE PRIVACIDAD Y PIE DE PÁGINA (Sprint 6)
+   Página pública `/privacidad` y pie común de las pantallas del panel.
+   Solo se usan tokens del tema: sin colores ni espaciados literales.
+   --------------------------------------------------------------------------- */
+.pagina-privacidad {
+  min-height: 100vh;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  padding: var(--esp-4);
+}
+
+.aviso-privacidad {
+  width: 100%;
+  max-width: var(--ancho-aviso);
+  margin: 0 auto;
+  background: var(--color-superficie);
+  border: var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  padding: var(--esp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.aviso-privacidad-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding-bottom: var(--esp-3);
+  border-bottom: var(--borde);
+}
+
+.aviso-privacidad-cabecera h1 {
+  margin: 0;
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
+}
+
+.aviso-privacidad-meta {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-tenue);
+}
+
+.aviso-privacidad-advertencia {
+  margin: 0;
+  padding: var(--esp-3);
+  background: var(--color-alerta-suave);
+  border-left: var(--esp-1) solid var(--color-alerta);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.aviso-privacidad-apartado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.aviso-privacidad-apartado h2 {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-acento-fuerte);
+}
+
+.aviso-privacidad-apartado p {
+  margin: 0;
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--color-texto);
+}
+
+.aviso-privacidad-pie {
+  padding-top: var(--esp-3);
+  border-top: var(--borde);
+}
+
+.aviso-privacidad-enlace {
+  /* `--color-acento-fuerte` (#c62828) en lugar de `--color-acento`: sobre
+     superficie blanca el acento claro queda en 4.2:1 y no alcanza el nivel
+     AA que exige el contraste de texto pequeño (FR-025). */
+  color: var(--color-acento-fuerte);
+  font-size: var(--texto-sm);
+  text-decoration: underline;
+}
+
+.aviso-privacidad-enlace:hover {
+  text-decoration-thickness: 2px;
+}
+
+.aviso-privacidad-enlace:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: var(--radio-foco);
+  border-radius: var(--radio-sm);
+}
+
+/* Pie de página común de las pantallas del panel. */
+.panel-pie {
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: var(--esp-3) var(--esp-4);
+  border-top: var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+}
+
+.panel-pie-enlace {
+  /* Mismo criterio de contraste que el enlace del aviso: el acento claro no
+     alcanza el nivel AA sobre superficie blanca (FR-025). */
+  color: var(--color-acento-fuerte);
+  font-size: var(--texto-sm);
+  text-decoration: underline;
+}
+
+.panel-pie-enlace:hover {
+  text-decoration-thickness: 2px;
+}
+
+.panel-pie-enlace:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: var(--radio-foco);
+  border-radius: var(--radio-sm);
+}
+
+/* Adaptación del aviso a pantallas pequeñas. */
+@media (max-width: 640px) {
+  .pagina-privacidad {
+    padding: var(--esp-2);
+  }
+
+  .aviso-privacidad {
+    padding: var(--esp-3);
+    gap: var(--esp-3);
+  }
+
+  .aviso-privacidad-cabecera h1 {
+    font-size: var(--texto-xl);
+  }
+
+  .panel-pie {
+    padding: var(--esp-3);
+  }
 }
