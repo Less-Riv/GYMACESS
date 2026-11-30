@@ -451,6 +451,29 @@
   color: #94a3b8;
 }
 
+/* Enlace discreto al aviso de privacidad (Sprint 6). Usa la paleta oscura de
+   la portada, no los tokens del tema claro del panel, para no alterar el
+   diseño ni el contraste de la portada. */
+.login-enlace-privacidad {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.login-enlace-privacidad:hover {
+  color: #ffffff;
+}
+
+.login-enlace-privacidad:focus-visible {
+  outline: 2px solid var(--color-acento-claro);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* ---------------------------------------------------------------------------
    Adaptación a pantallas pequeñas: se oculta el panel izquierdo y queda
    solo el formulario a ancho completo.

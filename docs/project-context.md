@@ -877,7 +877,12 @@ usuarios
 
 # 16. Sprints del MVP
 
-El MVP se desarrollará en **cuatro sprints**.
+El MVP se desarrolla en **cuatro sprints**. Tras su cierre se contemplan dos sprints adicionales
+de mejora, aprobados por el equipo:
+
+* **Sprint 5** — Rediseño visual del panel (2026-11-29), limitado a `frontend/`.
+* **Sprint 6** — Privacidad y protección de datos personales (2026-11-30), limitado a
+  `frontend/` y `docs/`, del que en esta entrega solo se entrega la **Fase A**.
 
 ## Sprint 1 - Base del sistema, usuarios y clientes
 
@@ -961,6 +966,65 @@ sprints.
 * Exportación de cada reporte a archivo PDF.
 * Auditoría de la generación y de la exportación.
 * Verificación y documentación del MVP completo.
+
+---
+
+## Sprint 5 - Rediseño visual del panel
+
+### Objetivo
+
+Unificar y profesionalizar la interfaz de todas las pantallas autenticadas sin alterar el
+comportamiento de ninguna funcionalidad ya verificada.
+
+### Alcance
+
+Se ejecuta únicamente en `frontend/`, con un sistema de diseño propio basado en tokens y un
+conjunto de componentes base compartidos. No toca el backend, la API REST ni la base de datos.
+Detalle completo en `docs/sprint-5.md` y en `specs/005-rediseno-visual-panel/`.
+
+---
+
+## Sprint 6 - Privacidad y protección de datos personales
+
+### Objetivo
+
+Que el sistema informe de forma permanente y transparente cómo se tratan los datos personales de
+clientes y personal, incluidos los datos biométricos, e indique cómo ejercer los derechos
+correspondientes.
+
+### Alcance de esta entrega: Fase A
+
+Esta entrega cubre **únicamente la Fase A** del Sprint 6:
+
+* Página pública de aviso de privacidad en la ruta `/privacidad`, accesible sin iniciar sesión.
+* Pie de página con el enlace "Aviso de privacidad" en todas las pantallas del panel.
+* Enlace discreto de texto al aviso en la portada de inicio de sesión, sin alterar su diseño ni
+  sus animaciones.
+* Aviso de privacidad documentado en `docs/aviso-privacidad.md`, en su versión 1.0 con fecha de
+  última actualización 2026-11-30.
+
+Los datos que el equipo aún no ha definido (responsable, domicilio, medio de contacto para los
+derechos ARCO y plazo de conservación) se publican con marcadores visibles del tipo
+`[COMPLETAR: responsable]`, sin omitir los apartados correspondientes ni presentar ningún dato
+como confirmado.
+
+### Fases fuera de esta entrega
+
+* **Fase B** — Consentimiento expreso para datos biométricos, con registro de fecha y versión
+  del aviso. Requiere cambios en `frontend/`, `backend/` y `database/`.
+* **Fase C** — Derechos ARCO: exportación, rectificación, cancelación y anonimización de datos
+  personales. Requiere cambios en `frontend/` y `backend/`.
+
+### Límites
+
+* Solo se modifican `frontend/` y `docs/`. El backend y la base de datos no se tocan.
+* No se agregan dependencias de interfaz nuevas: el aviso y el pie reutilizan el sistema de diseño
+  del Sprint 5 (`frontend/src/styles/tema.css`).
+* No se altera ninguna regla de negocio, rol ni permiso, ni ninguna ruta de la API existente.
+* Las 297 pruebas del backend deben seguir en verde y el reconocimiento facial, los pagos y los
+  reportes deben comportarse igual que antes.
+
+Detalle completo en `docs/sprint-6.md` y en `specs/006-aviso-privacidad/`.
 
 ---
 

@@ -2,30 +2,38 @@
 
 Reporte de Impacto de la Sincronización
 
-- Cambio de versión: 1.2.0 → 1.3.0 (MINOR). Se autoriza el Sprint 5 de
-  rediseño visual, limitado a `frontend/`, y se añade la sección que fija
-  sus límites. No se elimina ni se redefine ningún principio.
+- Cambio de versión: 1.3.0 → 1.4.0 (MINOR). Se autoriza el Sprint 6 de
+  privacidad y protección de datos personales, limitado a `frontend/` y
+  `docs/`, y se añade la sección que fija sus límites. No se elimina ni se
+  redefine ningún principio.
 
 - Principios modificados:
-  * I. Alcance, MVP y Fuente de Verdad → el MVP sigue siendo de cuatro
-    sprints; se reconoce el Sprint 5 como mejora visual aislada en
-    `frontend/`, sin cambios en backend, API ni base de datos.
-  * II. Arquitectura con Responsabilidades Separadas → el rediseño visual
-    NO DEBE requerir cambios en backend, API REST ni base de datos.
-  * X. Pruebas → el Sprint 5 NO DEBE introducir regresiones.
-  * XI. UX/UI Profesional y Sencilla → se amplía con tokens de diseño,
-    componentes base, accesibilidad y adaptación a distintos tamaños.
+  * I. Alcance, MVP y Fuente de Verdad → se reconoce el Sprint 6 como
+    sprint de cumplimiento y transparencia sobre datos personales, limitado
+    a `frontend/` y `docs/`; las Fases B (consentimiento) y C (derechos
+    ARCO) quedan fuera de esta entrega.
+  * II. Arquitectura con Responsabilidades Separadas → el Sprint 6 NO DEBE
+    requerir cambios en backend, API REST ni base de datos.
+  * V. Seguridad y Protección de Información → se reconoce el aviso de
+    privacidad como parte del sistema y la publicación de datos pendientes
+    con marcadores visibles.
+  * X. Pruebas → el Sprint 6 NO DEBE introducir regresiones.
+  * XI. UX/UI Profesional y Sencilla → el aviso y el pie de página
+    reutilizan el sistema de diseño del Sprint 5, sin dependencias nuevas.
 
-- Secciones añadidas: "Alcance del Sprint 5: Rediseño Visual (NO
-  NEGOCIABLE)".
+- Secciones añadidas: "Alcance del Sprint 6: Privacidad y Protección de
+  Datos Personales (NO NEGOCIABLE)".
 
 - Secciones eliminadas: ninguna.
 
 - Elementos pendientes:
   * TODO(RATIFICATION_DATE): la fecha de ratificación sigue
     pendiente de confirmación por el equipo.
-  * `docs/project-context.md` todavía declara cuatro sprints; su
-    actualización queda fuera de esta enmienda.
+  * El responsable, domicilio, medio de contacto ARCO y plazo de
+    conservación deben ser definidos por el equipo; mientras tanto se
+    publican con marcadores visibles `[COMPLETAR: ...]`.
+  * El aviso de privacidad requiere revisión del responsable del
+    tratamiento o de un asesor legal antes de operar con personas reales.
 
 - Este reporte es material temporal de revisión y debe eliminarse
   antes de hacer commit del archivo enmendado.
@@ -45,6 +53,12 @@ según las responsabilidades de cada usuario.
 
 El MVP se desarrollará en cuatro sprints y utilizará una arquitectura basada en
 React, Node.js, Express y MySQL.
+
+Tras la verificación y el cierre del MVP se contempla un **Sprint 6 de privacidad
+y protección de datos personales**, aprobado por el equipo el 2026-11-30. El
+Sprint 6 agrega cumplimiento y transparencia sobre el tratamiento de datos
+personales, no funcionalidades del gimnasio, y se ejecuta únicamente en
+`frontend/` y `docs/`.
 
 Tras la verificación y el cierre del MVP se contempla un **Sprint 5 de rediseño
 visual**, aprobado por el equipo el 2026-11-29. El Sprint 5 es una mejora de la
@@ -592,6 +606,72 @@ El Sprint 5 mejora la presentación sin tocar el comportamiento ya verificado,
 por lo que el riesgo de regresión se concentra en el frontend y puede validarse
 con evidencia objetiva.
 
+## Alcance del Sprint 6: Privacidad y Protección de Datos Personales (NO NEGOCIABLE)
+
+El Sprint 6 es un sprint de cumplimiento y transparencia sobre el tratamiento
+de datos personales, aprobado por el equipo el 2026-11-30. Su propósito es que
+el sistema informe al usuario cómo se tratan sus datos y le indique cómo
+ejercer sus derechos. No agrega funcionalidades del gimnasio.
+
+Esta entrega corresponde **únicamente a la Fase A**: la página pública de aviso
+de privacidad en `/privacidad` y el pie de página con el enlace al aviso en
+todas las pantallas del panel, más el enlace discreto en la portada de inicio
+de sesión.
+
+### Límites de modificación
+
+* El Sprint 6 DEBE limitarse a los archivos de `frontend/` y `docs/`.
+
+* El Sprint 6 NO DEBE modificar `backend/`, `database/` ni los scripts de
+  validación de extremo a extremo.
+
+* El Sprint 6 NO DEBE alterar rutas, controladores, modelos, servicios ni
+  middlewares de la API REST.
+
+* El Sprint 6 NO DEBE alterar la estructura ni los datos de MySQL.
+
+* El Sprint 6 NO DEBE cambiar reglas de negocio, roles, permisos ni la
+  validación de datos en el backend.
+
+* El Sprint 6 NO DEBE incluir el consentimiento expreso para datos biométricos
+  (Fase B) ni la exportación, rectificación, cancelación y anonimización de
+  datos personales (Fase C); ambas quedan para un sprint posterior.
+
+* El Sprint 6 NO DEBE agregar dependencias de interfaz nuevas.
+
+* El aviso de privacidad DEBE ser accesible sin iniciar sesión y DEBE estar
+  disponible en el panel mediante un enlace permanente en todas las pantallas.
+
+* Los datos que el responsable del tratamiento aún no haya definido DEBEN
+  publicarse con marcadores visibles del tipo `[COMPLETAR: responsable]`, sin
+  omitir los apartados correspondientes y sin presentar ningún dato como
+  confirmado.
+
+### Condiciones de cierre
+
+* La suite de pruebas del backend DEBE seguir pasando completa y con el mismo
+  número de pruebas.
+
+* El flujo extremo a extremo de reportes DEBE seguir funcionando.
+
+* El reconocimiento facial, los pagos y los reportes DEBEN comportarse igual
+  que antes del sprint.
+
+* El aviso de privacidad DEBE quedar documentado en `docs/` con un texto que
+  coincida con el publicado en la aplicación.
+
+* `docs/reglas.md` y `docs/project-context.md` DEBEN quedar actualizados.
+
+* El sprint DEBE documentarse con capturas de "antes" y "después" y con un
+  informe de calidad del sprint.
+
+### Justificación
+
+El Sprint 6 atiende la transparencia sobre el tratamiento de datos personales
+biométricos y de progreso físico, sin tocar la lógica de negocio ya verificada.
+Al ejecutarse únicamente en `frontend/` y `docs/`, el riesgo de regresión se
+reduce a la capa de presentación y puede validarse con evidencia objetiva.
+
 ## Decisiones Pendientes
 
 Estas decisiones podrán definirse durante el desarrollo, pero DEBEN ser
@@ -610,6 +690,10 @@ aprobadas por el equipo:
   propio (recomendación: CSS propio, sin dependencias nuevas).
 * Menú lateral en pantallas pequeñas: contraído o menú de hamburguesa.
 * Prioridad de pantallas del Sprint 5 si el tiempo no alcanza.
+* Responsable del tratamiento, domicilio, medio de contacto para los derechos
+  ARCO y plazo de conservación de los datos: los debe definir el equipo.
+* Fases B (consentimiento expreso para datos biométricos) y C (derechos ARCO):
+  quedan fuera de la entrega actual y requieren una aprobación posterior.
 
 ## Gobernanza
 
@@ -640,7 +724,7 @@ aprobadas por el equipo:
   alcance del Sprint 5 NO REQUIEREN una enmienda de versión; el resto de
   cambios DEBE seguir el criterio de versionamiento indicado.
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Redactada:** 2026-10-06
 **Ratificación:** TODO(RATIFICATION_DATE): el equipo aún no confirma la fecha de adopción
-**Última enmienda:** 2026-11-29
+**Última enmienda:** 2026-11-30

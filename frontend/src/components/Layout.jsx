@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { TITULOS_PANEL } from '../config/navegacion.js';
 import BarraLateral from './BarraLateral.jsx';
 import BarraSuperior from './BarraSuperior.jsx';
+import PiePagina from './PiePagina.jsx';
 
 export default function Layout() {
   const { autenticado, usuario } = useAuth();
@@ -31,6 +32,9 @@ export default function Layout() {
         <main className="panel-contenido">
           <Outlet />
         </main>
+        {/* Pie común del panel: el enlace al aviso de privacidad aparece en
+            todas las pantallas autenticadas (Sprint 6, US-S6-02). */}
+        <PiePagina />
       </div>
     </div>
   );
