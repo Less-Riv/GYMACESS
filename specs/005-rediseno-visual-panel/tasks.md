@@ -98,6 +98,11 @@ todavía. El frontend sigue compilando y la portada permanece intacta.
 - [ ] T021 [US5-03] Migrar `frontend/src/pages/Dashboard.jsx` a los componentes compartidos:
       tarjetas de indicadores con tendencia, gráficas en SVG con el acento rojo y panel lateral
       de resumen, sin cambiar las consultas ni los indicadores que ya recibe (FR-016, FR-031).
+- [X] T046 [US5-03] Rediseñar `frontend/src/pages/Inicio.jsx` como panel de resumen tipo
+      dashboard: saludo con la fecha, tarjetas de indicadores con flecha de tendencia, gráfica
+      de barras en SVG con el rojo de la marca, listas de últimos accesos y de membresías por
+      vencer, y bloque de accesos rápidos, con el contenido filtrado por rol y usando solo los
+      endpoints existentes (FR-016, FR-017, FR-031, FR-032).
 
 **Checkpoint**: el Inicio muestra el diseño definitivo y los indicadores coinciden con los de
 antes del rediseño.

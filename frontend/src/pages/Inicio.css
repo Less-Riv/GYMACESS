@@ -1,230 +1,272 @@
-/* Estilos de la pantalla de inicio (menú de módulos posterior al login).
-   Misma identidad visual que el login y Usuarios: fondo oscuro con acento
-   rojo, usando las variables compartidas de src/styles/tema.css.
-   Todas las reglas van SCOPEADAS bajo .pagina-inicio para no chocar con los
-   estilos globales de estilos.css ni con las clases de otras pantallas. */
-
-.pagina-inicio {
-  min-height: 100vh;
-  color: var(--color-texto);
-  color-scheme: dark;
-  /* Fondo oscuro con un resplandor rojo muy tenue en la esquina superior
-     izquierda (#7f1d1d al 18% de opacidad). */
-  background:
-    radial-gradient(90rem 50rem at -10% -15%, rgba(127, 29, 29, 0.18), transparent 60%),
-    var(--color-fondo-oscuro);
+/* ---------------------------------------------------------------------------
+   Inicio del panel (Sprint 5): layout de la pantalla de resumen.
+   Todos los colores, tipografías y espaciados salen de los tokens definidos en
+   `frontend/src/styles/tema.css`; aquí solo se declara la composición.
+   --------------------------------------------------------------------------- */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
 }
 
-/* ---------------------------------------------------------------------------
-   Barra superior: marca a la izquierda; chip del usuario y salir a la derecha
-   --------------------------------------------------------------------------- */
-.pagina-inicio .barra-superior {
+/* Saludo ------------------------------------------------------------------- */
+.inicio-saludo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  background: var(--color-superficie);
+  border: var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-sm);
+}
+
+.inicio-saludo-titulo {
+  margin: 0;
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
+}
+
+.inicio-saludo-fecha {
+  margin: var(--esp-1) 0 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-transform: capitalize;
+}
+
+/* Indicadores -------------------------------------------------------------- */
+.inicio-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+
+.inicio-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-3);
+  background: var(--color-superficie);
+  border: var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-sm);
+}
+
+.inicio-indicador-cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 0.9rem 2rem;
-  background: var(--color-fondo-cabecera);
-  border-bottom: 1px solid var(--color-borde-tarjeta);
+  gap: var(--esp-2);
 }
 
-.pagina-inicio .barra-izquierda {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.pagina-inicio .barra-logo {
+.inicio-indicador-icono {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 8px;
-  background: var(--color-acento);
-  color: #ffffff;
-}
-
-.pagina-inicio .barra-logo svg { width: 1.15rem; height: 1.15rem; }
-
-.pagina-inicio .barra-marca {
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-texto);
-}
-
-.pagina-inicio .barra-marca-acento { color: var(--color-acento-claro); }
-
-.pagina-inicio .barra-derecha {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-}
-
-/* Chip del usuario: iniciales en círculo rojo + nombre + rol. */
-.pagina-inicio .chip-usuario {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  border: 1px solid var(--color-borde-tarjeta);
-  border-radius: 999px;
-  background: var(--color-fondo-campo);
-}
-
-.pagina-inicio .chip-iniciales {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: var(--color-acento);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.pagina-inicio .chip-datos {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.pagina-inicio .chip-nombre {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-texto);
-}
-
-.pagina-inicio .chip-rol {
-  font-size: 0.72rem;
-  color: var(--color-texto-suave);
-}
-
-/* Botón secundario "Cerrar sesión". */
-.pagina-inicio .boton-secundario {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid #374151;
-  border-radius: 10px;
-  background: transparent;
-  color: #e5e7eb;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-}
-
-.pagina-inicio .boton-secundario:hover {
-  border-color: var(--color-acento);
-  color: var(--color-acento-claro);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-sm);
   background: var(--color-acento-suave);
+  color: var(--color-acento-fuerte);
 }
 
-/* ---------------------------------------------------------------------------
-   Bienvenida
-   --------------------------------------------------------------------------- */
-.pagina-inicio .inicio-contenido {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2rem 2rem 3rem;
+.inicio-indicador-icono svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
-.pagina-inicio .bienvenida-titulo {
+.inicio-tendencia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+}
+
+.inicio-tendencia svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.inicio-tendencia--alza {
+  color: var(--color-exito);
+}
+
+.inicio-tendencia--baja {
+  color: var(--color-error);
+}
+
+.inicio-indicador-etiqueta {
   margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 800;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.inicio-indicador-valor {
+  margin: 0;
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
+  line-height: 1.15;
+}
+
+.inicio-enlace {
+  align-self: flex-start;
+  margin-top: var(--esp-1);
+  color: var(--color-acento-fuerte);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+}
+
+.inicio-enlace:hover {
+  text-decoration: underline;
+}
+
+/* Cuerpo: gráfica a la izquierda, listas a la derecha ---------------------- */
+.inicio-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--esp-3);
+  align-items: start;
+}
+
+.inicio-titulo-seccion {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
   color: var(--color-texto);
 }
 
-.pagina-inicio .bienvenida-nombre { color: var(--color-acento); }
-
-.pagina-inicio .bienvenida-sub {
-  margin: 0.4rem 0 0;
-  font-size: 0.95rem;
-  color: var(--color-texto-suave);
+.inicio-grafica,
+.inicio-lista {
+  background: var(--color-superficie);
+  border: var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-sm);
+  padding: var(--esp-4);
 }
 
-/* ---------------------------------------------------------------------------
-   Módulos agrupados: cuadrícula de tarjetas clicables
-   --------------------------------------------------------------------------- */
-.pagina-inicio .grupo { margin-top: 2rem; }
-
-.pagina-inicio .grupo-titulo {
-  margin: 0 0 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-texto-suave);
+.inicio-grafica svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: var(--esp-3);
 }
 
-.pagina-inicio .modulos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+.inicio-grafica-linea {
+  stroke: var(--color-borde);
+  stroke-width: 1;
 }
 
-/* Cada tarjeta es el mismo enlace de React Router de antes. */
-.pagina-inicio .modulo {
+.inicio-grafica-texto {
+  fill: var(--color-texto-tenue);
+  font-size: 11px;
+  font-family: var(--fuente);
+}
+
+.inicio-grafica-barra {
+  fill: var(--color-acento);
+}
+
+.inicio-grafica-pie {
+  margin: var(--esp-2) 0 0;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+/* Listas ------------------------------------------------------------------- */
+.inicio-listas {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 20px;
-  background: var(--color-tarjeta);
-  border: 1px solid var(--color-borde-tarjeta);
-  border-radius: 14px;
+  gap: var(--esp-3);
+}
+
+.inicio-lista-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
+}
+
+.inicio-lista-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.inicio-lista-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-2) 0;
+  border-bottom: var(--borde);
+}
+
+.inicio-lista-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.inicio-lista-datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inicio-lista-titulo {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
   color: var(--color-texto);
-  text-decoration: none;
-  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.pagina-inicio .modulo:hover {
-  border-color: var(--color-acento);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+.inicio-lista-detalle {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
 }
 
-.pagina-inicio .modulo:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 2px;
+/* Accesos rápidos ---------------------------------------------------------- */
+.inicio-acciones {
+  background: var(--color-superficie);
+  border: var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-sm);
+  padding: var(--esp-4);
 }
 
-.pagina-inicio .modulo-icono {
-  display: inline-flex;
-  color: var(--color-texto-suave);
-  transition: color 0.18s ease;
+.inicio-acciones-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
 }
 
-.pagina-inicio .modulo-icono svg { width: 1.5rem; height: 1.5rem; }
-
-.pagina-inicio .modulo:hover .modulo-icono { color: var(--color-acento-claro); }
-
-.pagina-inicio .modulo-nombre {
-  font-size: 1rem;
-  font-weight: 700;
+/* Adaptación a pantallas pequeñas ------------------------------------------ */
+@media (max-width: 1100px) {
+  .inicio-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.pagina-inicio .modulo-descripcion {
-  font-size: 0.83rem;
-  line-height: 1.45;
-  color: var(--color-texto-suave);
+@media (max-width: 1024px) {
+  .inicio-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-/* Foco visible para teclado en el botón de salir. */
-.pagina-inicio .boton-secundario:focus-visible {
-  outline: 2px solid var(--color-acento-claro);
-  outline-offset: 2px;
-}
-
-/* ---------------------------------------------------------------------------
-   Pantallas pequeñas
-   --------------------------------------------------------------------------- */
 @media (max-width: 640px) {
-  .pagina-inicio .barra-superior { padding: 0.9rem 1.25rem; }
-  .pagina-inicio .inicio-contenido { padding: 1.5rem 1.25rem 2.5rem; }
+  .inicio-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inicio-saludo-titulo {
+    font-size: var(--texto-xl);
+  }
 }

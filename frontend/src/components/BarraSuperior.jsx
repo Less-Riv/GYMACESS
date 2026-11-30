@@ -30,7 +30,7 @@ export default function BarraSuperior({ titulo = '', children, alAbrirMenu }) {
             <IconoMenu />
           </button>
         ) : null}
-        {titulo ? <h1 className="panel-superior-titulo">{titulo}</h1> : null}
+        {titulo ? <p className="panel-superior-titulo">{titulo}</p> : null}
       </div>
 
       <div className="panel-superior-derecha">
