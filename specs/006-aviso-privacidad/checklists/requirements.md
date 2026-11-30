@@ -36,8 +36,9 @@ planificación.
   la entrega cubre exclusivamente la Fase A; las Fases B y C quedan explícitamente excluidas en
   FR-036, FR-037 y en los Supuestos.
 - La decisión pendiente 2 de `docs/sprint-6.md` §10 (enlace al aviso en la portada) quedó resuelta
-  por el equipo: la portada recibe únicamente un enlace discreto de texto "Aviso de privacidad"
-  debajo del formulario, sin modificar su diseño ni sus animaciones (FR-028, FR-029, SC-015).
+  por el equipo: la portada recibe únicamente un enlace discreto de texto "Aviso de privacidad",
+  dentro del bloque del formulario y justo debajo del texto de ayuda de contraseña, sin modificar
+  su diseño ni sus animaciones (FR-028, FR-029, SC-015).
 - Las decisiones pendientes 3 y 4 de `docs/sprint-6.md` §10 (responsable y medio de contacto
   ARCO, plazo de conservación) quedaron resueltas con marcadores visibles del tipo
   `[COMPLETAR: responsable]`, sin omitir los apartados ni inventar datos (FR-003, FR-009, FR-011,

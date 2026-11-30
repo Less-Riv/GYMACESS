@@ -161,7 +161,7 @@ ni una librería interna, porque el frontend es una única aplicación.
 |---|---|---|---|
 | Ruta pública del aviso | `frontend/src/App.jsx` | Ruta hermana de `/login`, fuera del `<Route element={<Layout />}>` | El aviso es público y no debe pasar por `Layout`, que redirige a `/login` cuando no hay sesión (FR-001) |
 | Pie de página | `frontend/src/components/Layout.jsx` | Inside de `.panel-cuerpo`, después de `<main className="panel-contenido">` | `.panel-cuerpo` es una columna flexible y `.panel-contenido` crece con `flex: 1`, de modo que el pie queda al final sin superimponerse (FR-016, FR-020) |
-| Enlace de la portada | `frontend/src/pages/Login.jsx` | Justo debajo del `<form>` de acceso, dentro de `.login-formulario` | El enlace queda bajo el formulario sin tocar la estructura de campos, el botón ni el carrusel (FR-028, FR-029) |
+| Enlace de la portada | `frontend/src/pages/Login.jsx` | Dentro del bloque del formulario, como último elemento del bloque `.login-ayuda`, justo debajo del texto de ayuda de contraseña | El enlace queda bajo la nota de ayuda, al mismo margen, sin tocar la estructura de campos, el botón ni el carrusel (FR-028, FR-029) |
 | Contenido del aviso | `frontend/src/config/avisoPrivacidad.js` | Módulo con versión, fecha, apartados y marcadores | Fuente única de la que beben la página y la revisión documental (FR-013, FR-031) |
 
 ### Orden de implementación

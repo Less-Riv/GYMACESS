@@ -76,13 +76,17 @@ Cada decisión registra la opción elegida, su fundamento y las alternativas des
 
 ## D5. Enlace en la portada de inicio de sesión
 
-- **Decisión**: un enlace de texto discreto con el texto "Aviso de privacidad", ubicado debajo
-  del formulario, con una clase propia en `Login.css` (`login-enlace-privacidad`).
+- **Decisión**: un enlace de texto discreto con el texto "Aviso de privacidad", ubicado dentro del
+  bloque del formulario, como último elemento y justo debajo del texto de ayuda de contraseña,
+  con una clase propia en `Login.css` (`login-enlace-privacidad`) y un bloque contenedor
+  `login-ayuda`.
 - **Fundamento**: el equipo acordó expresamente esta forma (clarificación del 2026-11-30) y
-  FR-028 la exige. Un enlace de texto bajo el formulario no altera la retícula de la portada
-  (pantalla partida), ni el carrusel, ni sus animaciones: el carrusel vive en el panel de marca
-  (`aside`) y el formulario en la columna derecha, de modo que agregar una línea al pie del
-  formulario no reprograma ninguna transición del carrusel ni cambia su tiempo de carga.
+  FR-028 la exige. Un enlace de texto al final del bloque de ayuda no altera la retícula de la
+  portada (pantalla partida), ni el carrusel, ni sus animaciones: el carrusel vive en el panel de
+  marca (`aside`) y el formulario en la columna derecha, de modo que agregar una línea dentro del
+  formulario no reprograma ninguna transición del carrusel ni cambia su tiempo de carga. Agrupar
+  la nota y el enlace en un bloque propio permite espaciar el enlace con su `margin-top` de 12 px
+  de forma independiente del `gap` que el formulario aplica entre sus hijos.
 - **Alternativas descartadas**:
   - *Pie de página completo en la portada*: la portada no pertenece al panel y la aclaración del
     equipo limitó la intervención a "únicamente un enlace discreto de texto".

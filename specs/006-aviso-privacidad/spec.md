@@ -54,8 +54,9 @@ de datos personales.
 - Q: ¿Se entregan solo la Fase A o también las Fases B y C? → A: Solo Fase A. El consentimiento
   expreso para datos biométricos (Fase B) y los derechos ARCO (Fase C) quedan fuera de esta entrega.
 - Q: ¿El login lleva enlace al aviso y con qué tratamiento visual? → A: El login recibe únicamente
-  un enlace discreto de texto "Aviso de privacidad" debajo del formulario, sin modificar su diseño
-  ni sus animaciones.
+  un enlace discreto de texto "Aviso de privacidad", como último elemento del bloque del
+  formulario y justo debajo del texto de ayuda de contraseña, sin modificar su diseño ni sus
+  animaciones.
 - Q: ¿Cómo se muestran los datos que el equipo aún no ha definido? → A: Con marcadores claros como
   `[COMPLETAR: responsable]`, visibles en el aviso y en el documento de `docs/`.
 - Q: ¿Qué versión y fecha tiene el aviso? → A: Versión 1.0, con fecha de hoy (2026-11-30).
@@ -314,8 +315,9 @@ revisar el informe de calidad del sprint.
   sin desplazamiento horizontal de la página.
 - **FR-027**: El pie de página DEBE verse correctamente en anchos de 360 px, 768 px y 1280 px, sin
   solaparse con la barra lateral, la barra superior ni el contenido.
-- **FR-028**: La portada de inicio de sesión DEBE incluir, debajo del formulario, un enlace
-  discreto de texto con el texto "Aviso de privacidad" que conduzca a la página del aviso.
+- **FR-028**: La portada de inicio de sesión DEBE incluir, como último elemento del bloque del
+  formulario, justo debajo del texto de ayuda de contraseña, un enlace discreto de texto con el
+  texto "Aviso de privacidad" que conduzca a la página del aviso.
 - **FR-029**: El enlace de la portada NO DEBE modificar el diseño, el contenido ni las animaciones
   de la portada, ni alterar la posición de los demás elementos del formulario.
 
@@ -367,8 +369,8 @@ revisar el informe de calidad del sprint.
   `[COMPLETAR: plazo de conservación]`, que señala los datos que el equipo
   todavía debe definir, en lugar de omitirlos o inventarlos.
 - **Enlace de la portada**: enlace de texto discreto con el texto "Aviso de privacidad", ubicado
-  debajo del formulario de inicio de sesión, que conduce a la página del aviso sin alterar el
-  diseño ni las animaciones de la portada.
+  dentro del bloque del formulario, justo debajo del texto de ayuda de contraseña, que conduce a
+  la página del aviso sin alterar el diseño ni las animaciones de la portada.
 
 ## Criterios de éxito *(obligatorio)*
 
@@ -405,8 +407,9 @@ revisar el informe de calidad del sprint.
   documento del aviso en `docs/`, la documentación del proyecto actualizada y el informe de calidad
   con el registro de la suite de pruebas.
 - **SC-015**: La portada de inicio de sesión muestra el enlace discreto "Aviso de privacidad"
-  debajo del formulario en el 100 % de sus visitas, y conserva su diseño, su contenido y sus
-  animaciones sin ninguna diferencia observable.
+  dentro del bloque del formulario, justo debajo del texto de ayuda de contraseña, en el 100 % de
+  sus visitas, y conserva su diseño, su contenido y sus animaciones sin ninguna diferencia
+  observable.
 
 ## Supuestos
 

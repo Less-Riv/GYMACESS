@@ -236,17 +236,21 @@ export default function Login() {
             {enviando ? 'Entrando…' : 'Iniciar sesión'}
           </button>
 
-          <p className="nota-ayuda">
-            ¿Olvidaste tu contraseña? Pide a recepción que la restablezca.
-          </p>
-        </form>
+          {/* Ayuda y enlace al aviso de privacidad (Sprint 6, US-S6-03-A).
+              Ambos comparten bloque para que el enlace quede justo debajo del
+              texto de ayuda, al mismo margen, sin depender del `gap` del
+              formulario. Es la única adición a la portada: no toca el
+              carrusel ni sus animaciones, ni los campos ni el botón. */}
+          <div className="login-ayuda">
+            <p className="nota-ayuda">
+              ¿Olvidaste tu contraseña? Pide a recepción que la restablezca.
+            </p>
 
-        {/* Enlace discreto al aviso de privacidad (Sprint 6, US-S6-03-A).
-            Es la única adición a la portada: no toca el formulario, el
-            carrusel ni sus animaciones. */}
-        <Link to="/privacidad" className="login-enlace-privacidad">
-          Aviso de privacidad
-        </Link>
+            <Link to="/privacidad" className="login-enlace-privacidad">
+              Aviso de privacidad
+            </Link>
+          </div>
+        </form>
       </section>
     </main>
   );

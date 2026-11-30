@@ -95,9 +95,9 @@ esta entrega no modifica ningún endpoint (FR-034).
 
 | Aspecto | Garantía |
 |---|---|
-| Ubicación | `frontend/src/pages/Login.jsx`, debajo del `<form>` de acceso, dentro de `.login-formulario`. |
+| Ubicación | `frontend/src/pages/Login.jsx`, dentro del bloque del formulario, como último elemento del bloque `.login-ayuda` y justo debajo del texto de ayuda de contraseña. |
 | Salida | Un enlace de texto discreto con la cadena exacta "Aviso de privacidad" que navega a `/privacidad`. |
-| Estilo | Clase propia en `frontend/src/pages/Login.css`, usando la paleta oscura de la portada. |
+| Estilo | Clase propia en `frontend/src/pages/Login.css`, usando la paleta oscura de la portada: mismo tono atenuado que el texto de ayuda de contraseña, tamaño de letra menor, `margin-top` de 12 px, subrayado solo al pasar el cursor y foco visible. |
 
 ### 3.2 Garantías de comportamiento
 
@@ -106,6 +106,9 @@ esta entrega no modifica ningún endpoint (FR-034).
 2. No altera el diseño, el contenido ni las animaciones de la portada, ni el tiempo de carga del
    carrusel (FR-029, SC-015).
 3. Es alcanzable y activable con teclado, con el foco visible.
+4. Se presenta alineado a la izquierda con el texto de ayuda de contraseña, en un tono atenuado y
+   con un tamaño de letra menor, de modo que se lea como un comentario y no compita con la acción
+   principal del formulario.
 
 ### 3.3 Lo que NO hace
 
