@@ -13,6 +13,7 @@ import {
   crearRutina,
   modificarRutina,
   reemplazarEjercicios,
+  listarMiCarga,
 } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
@@ -44,6 +45,12 @@ export default function Rutinas() {
 
   const puedeEditar = usuario.rol === 'entrenador';
 
+  // Carga vigente del entrenador: los clientes que puede atender.
+  const [clientes, setClientes] = useState([]);
+  const [cargandoClientes, setCargandoClientes] = useState(false);
+  const [cargaLista, setCargaLista] = useState(!puedeEditar);
+  const [errorClientes, setErrorClientes] = useState('');
+
   const cargar = useCallback(async () => {
     try {
       const params = new URLSearchParams();
@@ -61,6 +68,46 @@ export default function Rutinas() {
   useEffect(() => {
     cargar();
   }, [cargar]);
+
+  // Carga del entrenador: los clientes que puede atender son los que tiene
+  // asignados (asignación vigente). Se usa la misma API que la pantalla
+  // Personal para ver los clientes de un entrenador: GET /api/personal/mi-carga
+  // (el backend filtra por rol, FR-025; RN-19). Solo el entrenador consulta
+  // esta ruta; los demás roles no pueden crear rutinas.
+  const cargarClientes = useCallback(async () => {
+    if (!puedeEditar) return;
+    try {
+      setCargandoClientes(true);
+      const respuesta = await listarMiCarga();
+      // /personal/mi-carga devuelve la ficha del entrenador con su lista de
+      // clientes; solo interesan las asignaciones VIGENTES ('activa'), que
+      // son las únicas con las que el backend permite crear rutinas (RN-19).
+      const asignados = (respuesta.personal || [])
+        .flatMap((ficha) => ficha.clientes || [])
+        .filter((cliente) => cliente.estado === 'activa');
+      // Un mismo cliente puede tener historial de asignaciones: se deja solo
+      // la vigente de cada uno.
+      const unicos = new Map();
+      asignados.forEach((cliente) => unicos.set(cliente.id_cliente, cliente));
+      setClientes([...unicos.values()]);
+      setErrorClientes('');
+    } catch (e) {
+      setClientes([]);
+      setErrorClientes(e.message);
+    } finally {
+      setCargandoClientes(false);
+      setCargaLista(true);
+    }
+  }, [puedeEditar]);
+
+  useEffect(() => {
+    cargarClientes();
+  }, [cargarClientes]);
+
+  // Mientras la carga no ha terminado no se afirma que no haya clientes: el
+  // formulario de alta solo se ofrece al entrenador (puedeEditar).
+  const cargando = cargandoClientes || !cargaLista;
+  const sinClientes = cargaLista && !cargandoClientes && !errorClientes && clientes.length === 0;
 
   async function guardarNueva(datos) {
     await crearRutina(datos);
@@ -106,6 +153,19 @@ export default function Rutinas() {
             </button>
           </div>
         )}
+        {errorClientes && (
+          <div className="alerta alerta-error" role="alert">
+            <IconoAlerta />
+            <span className="alerta-texto">{errorClientes}</span>
+            <button
+              type="button"
+              className="boton-reintentar"
+              onClick={cargarClientes}
+            >
+              Reintentar
+            </button>
+          </div>
+        )}
 
         <section className="tarjeta-oscura">
           <div className="filtros">
@@ -136,6 +196,9 @@ export default function Rutinas() {
         {creando && (
           <RutinaForm
             idCliente={clienteId}
+            clientes={clientes}
+            cargandoClientes={cargando}
+            sinClientes={sinClientes}
             onGuardar={guardarNueva}
             onCancelar={() => setCreando(false)}
           />
